@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0D1F31">
+<meta name="description" content="Stima di massima del costo dei lavori di ristrutturazione, IVA compresa, sui prezzi del Prezzario regionale del Veneto.">
+<script>try{if(window.self!==window.top)document.documentElement.classList.add("embedded")}catch(e){document.documentElement.classList.add("embedded")}</script>
+<title>Quanto costa ristrutturare? — Giuliato&amp;Battistin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#2C3E50;--deep:#0D1F31;--line:rgba(255,255,255,.16);--line-strong:rgba(255,255,255,.34);
+  --text:rgba(255,255,255,.88);--muted:rgba(255,255,255,.72);--white:#fff;
+  --teal:#0F766E;--teal-hover:#115E59;--mint:#32D296;--red:#E74C3C;--red-text:#FF9B8F;--amber:#B45309;
+  --sheet:#fff;--sheet-text:#2C3E50;--sheet-muted:#56677A;--sheet-line:#DCE1E6;--sheet-soft:#F4F6F8;
+  --font-display:'Montserrat','Helvetica Neue',Arial,sans-serif;--font-body:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --space-1:8px;--space-2:16px;--space-3:24px;--space-4:32px;--space-5:48px;
+  --radius-panel:16px;--radius-field:10px;--radius-pill:9999px;
+  --shadow-panel:0 18px 40px -18px rgba(0,0,0,.55);--shadow-focus:0 0 0 3px rgba(50,210,150,.35);
+  --ease-out:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:dark}
+body{font-family:var(--font-body);font-size:15px;line-height:1.6;margin:0;padding:var(--space-5) var(--space-2) 96px;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+::selection{background:var(--mint);color:var(--deep)}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+[hidden]{display:none!important}
+.container{max-width:960px;margin:0 auto}
+html.embedded body{padding-top:var(--space-2);padding-bottom:var(--space-4)}
+html.embedded .page-head .brand,html.embedded .page-head h1{display:none}
+html.embedded .page-head{margin-bottom:var(--space-3)}
+.page-head{text-align:center;margin-bottom:var(--space-4)}
+.page-head .brand{font-family:var(--font-display);font-size:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted);margin:0 0 var(--space-2)}
+.page-head h1{font-family:var(--font-display);font-size:clamp(26px,5vw,36px);font-weight:700;letter-spacing:-.01em;line-height:1.15;color:var(--white);margin:0;text-wrap:balance}
+.page-head .subtitle{margin:var(--space-2) auto 0;max-width:62ch;color:var(--muted)}
+.note{margin:0 0 var(--space-4);padding:var(--space-2) var(--space-3);background:rgba(250,145,90,.1);border:1px solid rgba(250,145,90,.4);border-radius:var(--radius-field);font-size:13.5px;line-height:1.6}
+.note strong{color:var(--white)}
+form{background:var(--deep);border:1px solid var(--line);border-radius:var(--radius-panel);box-shadow:var(--shadow-panel);padding:var(--space-5);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));column-gap:var(--space-5);row-gap:var(--space-5);align-items:start}
+@media (max-width:640px){form{padding:var(--space-3)}}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+fieldset.wide{grid-column:1/-1}
+legend{float:left;width:100%;padding:0 0 var(--space-2);margin:0 0 var(--space-3);border-bottom:1px solid var(--line);font-family:var(--font-display);font-size:17px;font-weight:700;line-height:1.3;color:var(--white)}
+legend+*{clear:both}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--space-2)}
+.field+.field{margin-top:var(--space-2)}
+.grid2 .field+.field{margin-top:0}
+.field>label,.choices-label{display:block;margin-bottom:6px;font-weight:600;font-size:13.5px}
+.field input[type=number],.field input[type=text],.field select{width:100%;padding:12px 14px;border:1px solid var(--line-strong);border-radius:var(--radius-field);font:inherit;font-size:16px;color:var(--white);background:var(--bg);font-variant-numeric:tabular-nums;transition:border-color .2s var(--ease-out),box-shadow .2s var(--ease-out)}
+#w-zona,#w-zona>.field+.field,#w-zona>p+.field{margin-top:var(--space-2)}
+#h-zona:empty{display:none}
+#h-zona{margin-top:6px}
+.field select option,.field select optgroup{color:#1B2733;background:#fff}
+.field input:hover,.field select:hover{border-color:rgba(255,255,255,.55)}
+.field input:focus,.field select:focus{border-color:var(--mint);outline:none;box-shadow:var(--shadow-focus)}
+[aria-invalid=true]{border-color:var(--red)!important}
+.hint{font-size:12.5px;color:var(--muted);margin:5px 0 0;display:block;line-height:1.5}
+.warn{font-size:12.5px;color:#FFD3B5;margin:6px 0 0;display:block;line-height:1.5}
+.choices{display:grid;gap:2px}
+.choices.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));column-gap:var(--space-3)}
+.choice{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 4px;font-size:14px;cursor:pointer;line-height:1.4}
+.choice input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--mint);cursor:pointer}
+.box{margin-top:var(--space-2);padding:var(--space-2);background:rgba(255,255,255,.05);border-radius:var(--radius-field)}
+details.box summary{cursor:pointer;font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
+.tri{margin-top:var(--space-2);font-size:13.5px}
+.tri .src{padding:var(--space-1) 0;border-top:1px solid var(--line)}
+.tri .src b{color:var(--white)}
+.form-error{grid-column:1/-1;margin:0;text-align:center;color:var(--red-text);font-weight:600;font-size:14px}
+.btn{font-family:var(--font-display);color:#fff;display:inline-flex;justify-content:center;align-items:center;padding:16px 32px;min-height:48px;border:1px solid transparent;border-radius:var(--radius-pill);font-size:15px;font-weight:600;letter-spacing:.04em;cursor:pointer;transition:background-color .2s var(--ease-out),transform .2s var(--ease-out)}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:none}
+.btn-primary{background:var(--teal)}.btn-primary:hover{background:var(--teal-hover)}
+#btn-calc{grid-column:1/-1;justify-self:center;width:min(100%,380px);text-transform:uppercase}
+.results{margin-top:var(--space-5);background:var(--sheet);color:var(--sheet-muted);padding:var(--space-5);border-radius:var(--radius-panel);box-shadow:var(--shadow-panel);scroll-margin-top:var(--space-3)}
+@media (max-width:640px){.results{padding:var(--space-3)}}
+.results:focus{outline:none}
+.results.reveal{animation:reveal .5s var(--ease-out)}
+@keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.results.reveal{animation:none}.btn{transition:none}.btn:hover{transform:none}}
+.results h2{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--sheet-text);margin:0 0 var(--space-2);padding-top:var(--space-4);border-top:1px solid var(--sheet-line)}
+.results h2:first-child{padding-top:0;border-top:0}
+.kicker{margin:0;font-family:var(--font-display);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--teal)}
+.big{display:block;margin:6px 0 var(--space-1);font-family:var(--font-display);font-size:clamp(26px,5vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--sheet-text);font-variant-numeric:tabular-nums}
+.sheet-note{margin:0 0 var(--space-2);font-size:14px;overflow-wrap:anywhere}
+.results{min-width:0;max-width:100%}
+.container{min-width:0}
+.pill{display:inline-block;padding:2px 10px;border-radius:var(--radius-pill);font-size:12.5px;font-weight:700}
+.pill.ok{background:#DCFCE7;color:#14532D}.pill.ko{background:#FEE2E2;color:#7F1D1D}.pill.mid{background:#FEF3C7;color:#78350F}
+.tbl-wrap{overflow-x:auto;margin:0 0 var(--space-2)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;border-bottom:1px solid var(--sheet-line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:var(--font-display);font-size:12.5px;letter-spacing:.04em;color:var(--sheet-text);background:var(--sheet-soft)}
+tr.strong td{font-weight:700;color:var(--sheet-text)}
+td small{display:block;color:var(--sheet-muted);font-weight:400}
+.bars{display:grid;gap:var(--space-1);margin:var(--space-2) 0}
+.bar{display:grid;grid-template-columns:150px 1fr auto;gap:var(--space-1);align-items:center;font-size:13.5px}
+.bar .track{display:block;height:14px;background:var(--sheet-soft);border-radius:var(--radius-pill);overflow:hidden}
+.bar .fill{display:block;height:100%;background:var(--teal);border-radius:var(--radius-pill)}
+.bar.v .fill{background:var(--sheet-text)}.bar.c .fill{background:#32D296}
+@media (max-width:520px){.bar{grid-template-columns:1fr auto}.bar .track{grid-column:1/-1;order:3}}
+.list{margin:0;padding-left:20px;font-size:13.5px;overflow-wrap:anywhere}.list li+li{margin-top:6px}
+.results :focus-visible{outline-color:var(--teal)}
+
+/* Regole specifiche di «Quanto costa ristrutturare?» — in coda allo stile comune (src/stile-comune.css, dal Progetto 6). */
+/* Regole riprese da src/stile.css del Progetto 6 (selettori, schede, avvisi, azioni, stampa). */
+.seg{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.seg .choice{flex:1 1 140px;padding:6px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-field)}
+.seg .choice:has(input:checked){border-color:var(--mint);background:rgba(50,210,150,.08)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--space-2);margin:0 0 var(--space-3)}
+.card{padding:var(--space-2);background:var(--sheet-soft);border-radius:var(--radius-field);min-width:0}
+.card .v{display:block;margin-top:4px;font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--sheet-text);font-variant-numeric:tabular-nums;line-height:1.3}
+.card small{display:block;margin-top:4px;font-size:12.5px;line-height:1.45}
+.avv{margin:var(--space-2) 0 0;padding:var(--space-2);background:#FFF7ED;border-left:3px solid var(--amber);border-radius:0 var(--radius-field) var(--radius-field) 0;font-size:13.5px;color:#7C2D12}
+.actions{margin-top:var(--space-4);display:flex;justify-content:center}
+.btn-secondary{background:transparent;border-color:var(--teal);color:var(--teal)}
+.btn-secondary:hover{background:#ECFDF5}
+.print-only{display:none}
+.riga-stampa{font-size:9pt;color:#56677A;border-top:1px solid #DCE1E6;padding-top:8px;margin-top:16px}
+@media print{
+  @page{margin:14mm}
+  html{color-scheme:light;background:#fff}
+  body{background:#fff;color:#1B2733;padding:0;font-size:9.5pt;line-height:1.45}
+  .page-head .brand,.page-head h1{display:block!important}
+  .page-head h1{color:#1B2733;font-size:20pt}.page-head .brand,.page-head .subtitle{color:#56677A}
+  .note{background:#fff;border-color:#DCE1E6;color:#1B2733}.note strong{color:#1B2733}
+  form,.actions,.no-print{display:none!important}
+  .results{box-shadow:none;padding:0;margin-top:16px;animation:none}
+  .print-only{display:block}
+  .results h2{padding-top:16px;break-after:avoid}
+  .list li{break-inside:avoid}
+  table{font-size:8.5pt}th,td{padding:4px 6px}
+}
+.results a{color:var(--teal);text-underline-offset:3px}
+
+/* S4 — controlli animazioni (review-animations) e accessibilità (web-design-guidelines) */
+html{touch-action:manipulation}
+.results.reveal{animation-duration:.3s}
+.btn{transition:background-color .2s ease,transform .16s var(--ease-out)}
+.btn:hover{transform:none}
+@media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-1px)}}
+.btn:active{transform:scale(.97)}
+@keyframes reveal-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.results.reveal{animation:reveal-fade .2s ease}.btn:active{transform:none}}
+
+form{padding:var(--space-4) var(--space-5);row-gap:var(--space-4)}
+@media (max-width:640px){form{padding:var(--space-3)}}
+legend{display:flex;align-items:center;gap:var(--space-1);flex-wrap:wrap}
+legend .n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:var(--radius-pill);background:var(--teal);color:#fff;font-size:14px}
+.facolt{font-family:var(--font-body);font-size:12.5px;font-weight:400;color:var(--muted)}
+.campo-m2{max-width:320px}
+.field-error{display:block;margin-top:6px;font-size:13px;font-weight:600;color:var(--red-text)}
+.lavori{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--space-1)}
+@media (max-width:420px){.lavori{grid-template-columns:1fr}}
+.lav{display:grid;grid-template-columns:auto 24px 1fr;align-items:start;gap:12px;padding:var(--space-2);border:1px solid var(--line);border-radius:var(--radius-field);cursor:pointer;min-width:0;transition:border-color .2s ease,background-color .2s ease}
+.lav:hover{border-color:var(--line-strong)}
+.lav:has(input:checked){border-color:var(--mint);background:rgba(50,210,150,.08)}
+.lav:has(input:focus-visible){outline:2px solid var(--mint);outline-offset:2px}
+.lav input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--mint);cursor:pointer}
+.lav svg{width:24px;height:24px;color:var(--mint);margin-top:0}
+.lav .t{display:block;font-weight:600;color:var(--white);font-size:14.5px;line-height:1.35;overflow-wrap:break-word}
+.lav .s{display:block;font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:2px;overflow-wrap:break-word}
+.bagni{margin-top:var(--space-2)}
+.seg-corto .choice{flex:0 1 96px;justify-content:center}
+.seg .choice{cursor:pointer}
+.box summary{cursor:pointer;gap:var(--space-1);flex-wrap:wrap;color:var(--white)}
+.box summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
+#campi-dettagli{margin:var(--space-2) 0}
+#campi-dettagli .field+.field{margin-top:0}
+.btn-ghost{background:transparent;border-color:var(--line-strong);color:var(--white);padding:10px 20px;min-height:44px;font-size:14px}
+.btn-ghost:hover{border-color:var(--mint)}
+#w-cond{margin-top:var(--space-2)}
+/* foglio dei risultati */
+.results{margin-top:var(--space-4)}
+.invito{margin:0;font-size:15px;color:var(--sheet-text)}
+.totale .big{white-space:normal}
+.nw{white-space:nowrap}
+.edizione{display:inline-block;margin:var(--space-1) 0 0;font-size:13px;color:var(--sheet-muted)}
+.results h2{font-size:18px}
+td.q,th.q{text-align:left;color:var(--sheet-muted);font-size:13px}
+td .nw,th .nw{white-space:nowrap}
+.due{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--space-3)}
+.due h3{font-family:var(--font-display);font-size:15px;color:var(--sheet-text);margin:0 0 var(--space-1)}
+.detr{margin-top:var(--space-4);padding:var(--space-3);border:1px dashed var(--teal);border-radius:var(--radius-field);background:#F0FDFA}
+.detr h2{border-top:0;padding-top:0}
+.detr .cards{margin-bottom:var(--space-2)}
+.detr .card{background:#fff}
+.rimando{margin:var(--space-3) 0 0;font-size:14px}
+.limiti{margin:var(--space-4) 0 0;padding:var(--space-2) var(--space-3);background:var(--sheet-soft);border-radius:var(--radius-field);font-size:13.5px;color:var(--sheet-text)}
+.actions{gap:var(--space-2);flex-wrap:wrap}
+.btn-link{text-decoration:none;background:var(--teal);color:#fff}
+.btn-link:hover{background:var(--teal-hover)}
+.results .btn-link{color:#fff}
+.contatti{display:none}
+@media print{
+  .results{display:block!important}
+  .contatti{display:block;margin-top:12px;font-size:9pt;color:#1B2733}
+  .detr{background:#fff;border-color:#0F766E}
+  .limiti{background:#fff;border:1px solid #DCE1E6;margin-top:12px}
+  .chiusura{break-inside:avoid}
+  .detr{margin-top:12px;padding:12px}
+  .detr .cards{grid-template-columns:repeat(3,1fr);gap:8px}
+  .due{gap:12px}
+}
+@media (prefers-reduced-motion:reduce){.lav{transition:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.field input::placeholder{color:rgba(255,255,255,.62);opacity:1}
+
+</style>
+</head>
+<body>
+<main class="container">
+<header class="page-head">
+  <p class="brand">Giuliato&amp;Battistin · Utility</p>
+  <h1>Quanto costa ristrutturare?</h1>
+  <p class="subtitle">Quanto mettere a budget per i lavori di una casa: una forchetta IVA compresa, voce per voce, prima di parlare con una banca o con un’impresa.</p>
+</header>
+
+<form id="f" novalidate autocomplete="off">
+  <fieldset class="wide passo">
+    <legend><span class="n" aria-hidden="true">1</span> La casa</legend>
+    <div class="field campo-m2">
+      <label for="m2">Superficie in metri quadri</label>
+      <input type="number" id="m2" name="m2" min="1" step="1" inputmode="decimal" placeholder="Es. 90…" aria-describedby="e-m2 h-m2">
+      <span class="field-error" id="e-m2" role="alert" hidden></span>
+      <span class="hint" id="h-m2">L’unico dato da inserire: tutte le quantità si ricavano da qui.</span>
+    </div>
+  </fieldset>
+
+  <fieldset class="wide passo">
+    <legend><span class="n" aria-hidden="true">2</span> I lavori</legend>
+    <div class="lavori" id="lavori"></div>
+    <div class="field bagni" id="w-bagni">
+      <span class="choices-label" id="l-bagni">Quanti bagni rifare</span>
+      <div class="seg seg-corto" role="radiogroup" aria-labelledby="l-bagni" aria-describedby="h-bagni" id="bagni"></div>
+      <span class="hint" id="h-bagni"></span>
+    </div>
+    <p class="warn" id="w-cond" hidden></p>
+
+    <details class="box" id="dettagli">
+      <summary>Dettagli <span class="facolt">facoltativo: correggi le quantità stimate</span></summary>
+      <p class="hint">Ogni campo mostra il valore ricavato in automatico che sostituisci. Lascia vuoto per usare quello automatico.</p>
+      <div class="grid2" id="campi-dettagli"></div>
+      <button type="button" class="btn btn-ghost" id="btn-auto">Torna ai valori automatici</button>
+    </details>
+  </fieldset>
+
+  <fieldset class="wide passo">
+    <legend><span class="n" aria-hidden="true">3</span> La detrazione <span class="facolt">facoltativo</span></legend>
+    <details class="box" id="detr">
+      <summary>Mostra anche il costo dopo la detrazione fiscale</summary>
+      <div class="grid2">
+        <div class="field">
+          <span class="choices-label" id="l-princ">È la casa in cui vivi o che comprerai per viverci?</span>
+          <div class="seg" role="radiogroup" aria-labelledby="l-princ">
+            <label class="choice"><input type="radio" name="princ" value="si" checked> Sì</label>
+            <label class="choice"><input type="radio" name="princ" value="no"> No</label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="choices-label" id="l-anno">In che anno pagherai i lavori?</span>
+          <div class="seg" role="radiogroup" aria-labelledby="l-anno" aria-describedby="h-anno">
+            <label class="choice"><input type="radio" name="anno" value="2026"> 2026</label>
+            <label class="choice"><input type="radio" name="anno" value="2027" checked> 2027</label>
+          </div>
+          <span class="hint" id="h-anno"></span>
+        </div>
+      </div>
+    </details>
+  </fieldset>
+</form>
+
+<section class="results" id="res" aria-live="polite" aria-atomic="false"></section>
+</main>
+
+<script>
+// src/dati.js — unico punto per prezzi, composizioni e regole fiscali (vedi FONTI.md).
+// BOZZA S1, generata il 2026-12-27 da tools/importa-da-p6.mjs: VOCI e LAVORI importati dal modulo
+// src/dati.js del Progetto 6 (06-vendere-dopo-lavori), prezzi ricontrollati sul file .ods regionale.
+// Nessun calcolo qui. Due blocchi con procedure distinte:
+//   PREZZI  -> si aggiorna solo con tools/aggiorna-prezzario.mjs (S2); non tocca il blocco FISCALE.
+//   FISCALE -> si aggiorna solo a mano su testo di legge in Gazzetta Ufficiale; non tocca i prezzi.
+// Ipotesi marcate come nel Progetto 6: P-MUSE (quantità decise da Muse), P-CLI (composizioni approvate da Muse il 27/12/2026).
+
+// <PREZZI:inizio>
+const EDIZIONE = {
+  "edizione": 2026,
+  "titoloFile": "Prezzario 2026",
+  "dgr": "DGR n. 486 del 09/06/2026 (BUR n. 75 del 12/06/2026)",
+  "inVigoreDal": "2026-07-01",
+  "fonte": "Regione del Veneto, Prezzario regionale dei lavori pubblici, Elenco prezzi in formato aperto .ods",
+  "url": "https://www.regione.veneto.it/web/lavori-pubblici/prezzario-regionale",
+  "file": "fonti/prezzario/elenco-2026.ods",
+  "prefissoCodici": "VEN26-",
+  "dataVerifica": "2026-12-27"
+};
+
+// Riga obbligatoria in pagina e in stampa (SPEC §3.4).
+const RIGA_EDIZIONE = 'Prezzi: Prezzario regionale del Veneto, aggiornamento ' + EDIZIONE.edizione + ', DGR 486/2026';
+
+const NOTA_PREZZI = "Prezzi al netto dell’IVA; lavorazioni comprensive di spese generali e utile d’impresa (appalto pubblico).";
+
+// Prezzi unitari (€, IVA esclusa), edizione EDIZIONE. Ogni codice è verificato sul file .ods.
+const VOCI = {
+  "VEN26-01.05.15.00": {
+    "descrizione": "Demolizione rivestimenti ceramici",
+    "descrizionePrezzario": "DEMOLIZIONE TOTALE O PARZIALE DI RIVESTIMENTI CERAMICI",
+    "um": "m²",
+    "prezzo": 8.93
+  },
+  "VEN26-01.05.21.c": {
+    "descrizione": "Demolizione pavimenti freddi e massetto di sottofondo",
+    "descrizionePrezzario": "Pavimenti freddi",
+    "um": "m²",
+    "prezzo": 26.43
+  },
+  "VEN26-01.05.26.a": {
+    "descrizione": "Smontaggio corpi sanitari",
+    "descrizionePrezzario": "SMONTAGGIO DI CORPI SANITARI",
+    "um": "cad",
+    "prezzo": 26.88
+  },
+  "VEN26-01.05.07.a": {
+    "descrizione": "Demolizione serramenti esterni in legno",
+    "descrizionePrezzario": "Serramenti esterni in legno",
+    "um": "m²",
+    "prezzo": 27.1
+  },
+  "VEN26-01.13.07.00": {
+    "descrizione": "Massetto comune",
+    "descrizionePrezzario": "FORNITURA E POSA IN OPERA DI MASSETTO COMUNE",
+    "um": "m²",
+    "prezzo": 26.15
+  },
+  "VEN26-01.14.04.a": {
+    "descrizione": "Pavimento/rivestimento ceramico pressato omogeneo (gres), variante a",
+    "descrizionePrezzario": "FORNITURA E POSA IN OPERA DI PAVIMENTO CERAMICO PRESSATO OMOGENEO finitura superficiale grezza",
+    "um": "m²",
+    "prezzo": 50.64
+  },
+  "VEN26-01.14.04.b": {
+    "descrizione": "Pavimento/rivestimento ceramico pressato omogeneo (gres), variante b",
+    "descrizionePrezzario": "FORNITURA E POSA IN OPERA DI PAVIMENTO CERAMICO PRESSATO OMOGENEO finitura superficiale levigata",
+    "um": "m²",
+    "prezzo": 96.44
+  },
+  "VEN26-01.28.05.a": {
+    "descrizione": "Tinteggiatura a due mani, idropittura lavabile",
+    "descrizionePrezzario": "TINTEGGIATURA A DUE MANI CON IDROPITTURE LAVABILI DI LOCALI / ALLOGGI",
+    "um": "m²",
+    "prezzo": 21.53
+  },
+  "VEN26-01.28.06.00": {
+    "descrizione": "Tinteggiatura a quattro mani, idropittura lavabile",
+    "descrizionePrezzario": "TINTEGGIATURA A QUATTRO MANI CON IDROPITTURE LAVABILI DI LOCALI / ALLOGGI",
+    "um": "m²",
+    "prezzo": 36.28
+  },
+  "VEN26-01.25.25.c": {
+    "descrizione": "Finestra PVC 2 ante a battente, Uw ≤ 1,67",
+    "descrizionePrezzario": "finestra a 2 ante, a battente, trasmittanza termica Uw ≤ 1,67 W/m2K",
+    "um": "m²",
+    "prezzo": 485.13
+  },
+  "VEN26-01.25.25.g": {
+    "descrizione": "Finestra PVC 1 anta a battente, Uw ≤ 1,30",
+    "descrizionePrezzario": "finestra a 1 anta, a battente, trasmittanza termica Uw ≤ 1,30 W/m2K",
+    "um": "m²",
+    "prezzo": 590.53
+  },
+  "VEN26-01CAM.04.03.a": {
+    "descrizione": "Cappotto EPS CAM, variante a",
+    "descrizionePrezzario": "CAPPOTTO IN PANNELLI DI POLISTIRENE ESPANSO SINTERIZZATO A CELLULE CHIUSE (EPS) CAM - spessore cm 6, densità 32/35 kg/mc",
+    "um": "m²",
+    "prezzo": 81.52
+  },
+  "VEN26-01CAM.04.03.g": {
+    "descrizione": "Cappotto EPS CAM, variante g",
+    "descrizionePrezzario": "CAPPOTTO IN PANNELLI DI POLISTIRENE ESPANSO SINTERIZZATO A CELLULE CHIUSE (EPS) CAM - spessore cm 18, densità 32/35 kg/mc",
+    "um": "m²",
+    "prezzo": 129.89
+  },
+  "VEN26-21.01.85.a": {
+    "descrizione": "Ponteggio a telaio: montaggio, nolo primo mese, smontaggio",
+    "descrizionePrezzario": "PONTEGGIO A TELAIO Montaggio, nolo per il primo mese e smontaggio a fine lavori",
+    "um": "m²",
+    "prezzo": 17.41
+  },
+  "VEN26-10.01.44.03": {
+    "descrizione": "Punto luce deviato, incassato IP40",
+    "descrizionePrezzario": "PUNTO ELETTRIC. IN ESEC. INCASSATA IP40 (TIPO OSPEDALIERO O SIMILARE) Punto luce deviato",
+    "um": "cad",
+    "prezzo": 126.22
+  },
+  "VEN26-10.01.44.10": {
+    "descrizione": "Punto presa 2x10A+T, incassato IP40",
+    "descrizionePrezzario": "PUNTO ELETTRIC. IN ESEC. INCASSATA IP40 (TIPO OSPEDALIERO O SIMILARE) Punto presa 2x10A+T",
+    "um": "cad",
+    "prezzo": 93.53
+  },
+  "VEN26-10.01.44.18": {
+    "descrizione": "Punto doppia presa, incassato IP40",
+    "descrizionePrezzario": "PUNTO ELETTRIC. IN ESEC. INCASSATA IP40 (TIPO OSPEDALIERO O SIMILARE) Punto doppia presa universale 2x10/16A",
+    "um": "cad",
+    "prezzo": 129.37
+  },
+  "VEN26-10.01.56.02": {
+    "descrizione": "Centralino da incasso 12 moduli",
+    "descrizionePrezzario": "CENTRALINO DA INCASSO IN MATERIALE ISOLANTE Centralino da 12 moduli",
+    "um": "cad",
+    "prezzo": 114.08
+  },
+  "VEN26-10.01.56.04": {
+    "descrizione": "Centralino da incasso 36 moduli",
+    "descrizionePrezzario": "CENTRALINO DA INCASSO IN MATERIALE ISOLANTE Centralino da 36 moduli",
+    "um": "cad",
+    "prezzo": 167.64
+  },
+  "VEN26-10.01.13.02": {
+    "descrizione": "Differenziale puro classe AC 2P 25A 30mA",
+    "descrizionePrezzario": "INTERRUTTORE DIFFERENZIALE PURO CLASSE AC 2P, In = 25A, Idn = 30 mA",
+    "um": "cad",
+    "prezzo": 99.54
+  },
+  "VEN26-10.01.13.03": {
+    "descrizione": "Differenziale puro classe AC 2P 40A 30mA",
+    "descrizionePrezzario": "INTERRUTTORE DIFFERENZIALE PURO CLASSE AC 2P, In = 40A, Idn = 30 mA",
+    "um": "cad",
+    "prezzo": 151.18
+  },
+  "VEN26-11.03.36.01": {
+    "descrizione": "Vaso in vetrochina a pavimento",
+    "descrizionePrezzario": "VASO WATER INVETROCHINA Tipo a pavimento, dim. 52x36 cm",
+    "um": "cad",
+    "prezzo": 271.85
+  },
+  "VEN26-11.03.36.02": {
+    "descrizione": "Vaso in vetrochina sospeso",
+    "descrizionePrezzario": "VASO WATER INVETROCHINA Tipo sospeso, dim. 57x36 cm",
+    "um": "cad",
+    "prezzo": 291.11
+  },
+  "VEN26-11.03.10.01": {
+    "descrizione": "Bidet in vetrochina",
+    "descrizionePrezzario": "BIDET IN VETROCHINA Dim. 58x36 cm",
+    "um": "cad",
+    "prezzo": 321.56
+  },
+  "VEN26-11.03.10.02": {
+    "descrizione": "Bidet in vetrochina sospeso",
+    "descrizionePrezzario": "BIDET IN VETROCHINA Tipo sospeso, dim. 52x36 cm",
+    "um": "cad",
+    "prezzo": 438.32
+  },
+  "VEN26-11.03.16.04": {
+    "descrizione": "Lavabo in vetrochina 60x50",
+    "descrizionePrezzario": "LAVABO IN VETROCHINA Tipo normale, dim. 60x50 cm",
+    "um": "cad",
+    "prezzo": 252.63
+  },
+  "VEN26-11.03.16.05": {
+    "descrizione": "Lavabo in vetrochina con semicolonna",
+    "descrizionePrezzario": "LAVABO IN VETROCHINA Tipo normale con semicolonna, dim. 60x50 cm",
+    "um": "cad",
+    "prezzo": 366.93
+  },
+  "VEN26-11.03.30.01": {
+    "descrizione": "Piatto doccia 80x80",
+    "descrizionePrezzario": "PIATTO DOCCIA Dim. 80x80 cm",
+    "um": "cad",
+    "prezzo": 177.28
+  },
+  "VEN26-11.03.30.02": {
+    "descrizione": "Piatto doccia 90x90",
+    "descrizionePrezzario": "PIATTO DOCCIA Dim. 90x90 cm",
+    "um": "cad",
+    "prezzo": 297.93
+  },
+  "VEN26-11.03.02.01": {
+    "descrizione": "Cassetta di risciacquo da incasso",
+    "descrizionePrezzario": "ACCESSORI PER APPARECCHIO SANITARIO, CASSETTA DI RISCIACQUO DA INCASSO 6/9 l",
+    "um": "cad",
+    "prezzo": 225.35
+  },
+  "VEN26-11.02.11.01": {
+    "descrizione": "Gruppo monocomando per lavabo",
+    "descrizionePrezzario": "GRUPPO DI EROGAZIONE MONOCOMANDO per lavabi normali",
+    "um": "cad",
+    "prezzo": 168.41
+  },
+  "VEN26-11.02.11.02": {
+    "descrizione": "Gruppo monocomando per bidet",
+    "descrizionePrezzario": "GRUPPO DI EROGAZIONE MONOCOMANDO per bidet",
+    "um": "cad",
+    "prezzo": 168.41
+  },
+  "VEN26-11.02.38.01": {
+    "descrizione": "Miscelatore termostatico da incasso per doccia",
+    "descrizionePrezzario": "MISCELATORE TERMOSTATICO DA INCASSO Per doccia D=1/2\"",
+    "um": "cad",
+    "prezzo": 328.2
+  },
+  "VEN26-11.02.03.01": {
+    "descrizione": "Set doccia completo",
+    "descrizionePrezzario": "ACCESSORI PER APPARECCHIO SANITARIO: SET DOCCIA COMPLETO Set doccia con asta murale completo",
+    "um": "cad",
+    "prezzo": 124.92
+  },
+  "VEN26-11.02.01.01": {
+    "descrizione": "Coppia di prese acqua 1/2\"",
+    "descrizionePrezzario": "ACCESSORI PER APPARECCHIO SANITARIO: COPPIA DI PRESE ACQUA D=1/2\"",
+    "um": "cad",
+    "prezzo": 54.5
+  },
+  "VEN26-11.03.33.02": {
+    "descrizione": "Scarico PE-HD D=40",
+    "descrizionePrezzario": "SCARICO IN PE-HD D=40 mm",
+    "um": "m",
+    "prezzo": 10.47
+  },
+  "VEN26-11.03.33.04": {
+    "descrizione": "Scarico PE-HD D=63",
+    "descrizionePrezzario": "SCARICO IN PE-HD D=63 mm",
+    "um": "m",
+    "prezzo": 13.89
+  },
+  "VEN26-11.03.33.07": {
+    "descrizione": "Scarico PE-HD D=110",
+    "descrizionePrezzario": "SCARICO IN PE-HD D=110 mm",
+    "um": "m",
+    "prezzo": 26.57
+  },
+  "VEN26-12.02.84a.01": {
+    "descrizione": "Pompa di calore aria/acqua R290 5 kW",
+    "descrizionePrezzario": "POMPA DI CALORE ARIA/ACQUA REVERSIBILE R290 - Potenza 5,0 kW\nPotenza termica (A7/W35): 5,00 kW\nPotenza frigorifera (A35/W7): 3,90 kW\nAlimentazione: 230 V - 50 Hz",
+    "um": "cad",
+    "prezzo": 5663.32
+  },
+  "VEN26-12.02.84a.02": {
+    "descrizione": "Pompa di calore aria/acqua R290 8 kW",
+    "descrizionePrezzario": "POMPA DI CALORE ARIA/ACQUA REVERSIBILE R290 - Potenza 8,0 kW\nPotenza termica (A7/W35): 8,00 kW\nPotenza frigorifera (A35/W7): 5,70 kW\nAlimentazione: 230 V - 50 Hz",
+    "um": "cad",
+    "prezzo": 6091.23
+  },
+  "VEN26-12.02.48.02": {
+    "descrizione": "Radiatore in alluminio interasse 600",
+    "descrizionePrezzario": "RADIATORE IN ALLUMINIO interasse 600",
+    "um": "kW",
+    "prezzo": 173.15
+  },
+  "VEN26-12.02.75.02": {
+    "descrizione": "Valvola termostatica per radiatore 1/2\"",
+    "descrizionePrezzario": "VALVOLA TERMOSTATICA PER RADIATORE D = 1/2\"",
+    "um": "cad",
+    "prezzo": 60.95
+  }
+};
+
+// Composizioni e regole di quantità, identiche al Progetto 6 (vedi FONTI.md §2 per i punti aperti).
+const LAVORI = {
+  "bagno": {
+    "etichetta": "Bagno",
+    "regola": "a corpo per bagno: 1 fino a 90 m², 2 oltre (P-MUSE)",
+    "righe": [
+      {
+        "v": [
+          "VEN26-01.05.26.a",
+          "VEN26-01.05.26.a"
+        ],
+        "q": {
+          "tipo": "perBagno",
+          "n": 4
+        },
+        "ip": "P-CLI: 4 sanitari smontati"
+      },
+      {
+        "v": [
+          "VEN26-01.05.15.00",
+          "VEN26-01.05.15.00"
+        ],
+        "q": {
+          "tipo": "perBagno",
+          "n": 20
+        },
+        "ip": "P-CLI: 20 m² di rivestimento"
+      },
+      {
+        "v": [
+          "VEN26-01.05.21.c",
+          "VEN26-01.05.21.c"
+        ],
+        "q": {
+          "tipo": "perBagno",
+          "n": 5
+        },
+        "ip": "P-CLI: 5 m² di pavimento"
+      },
+      {
+        "v": [
+          "VEN26-01.13.07.00",
+          "VEN26-01.13.07.00"
+        ],
+        "q": {
+          "tipo": "perBagno",
+          "n": 5
+        },
+        "ip": "P-CLI: 5 m² di massetto"
+      },
+      {
+        "v": [
+          "VEN26-01.14.04.a",
+          "VEN26-01.14.04.b"
+        ],
+        "nome": "Gres porcellanato, fornitura e posa (varianti a–b)",
+        "q": {
+          "tipo": "perBagno",
+          "n": 25
+        },
+        "ip": "P-CLI: 25 m² di gres (5 pavimento + 20 pareti)"
+      },
+      {
+        "v": [
+          "VEN26-11.03.36.01",
+          "VEN26-11.03.36.02"
+        ],
+        "nome": "Vaso in vetrochina, a pavimento o sospeso",
+        "q": {
+          "tipo": "perBagno",
+          "n": 1
+        }
+      },
+      {
+        "v": [
+          "VEN26-11.03.10.01",
+          "VEN26-11.03.10.02"
+        ],
+        "nome": "Bidet in vetrochina, a pavimento o sospeso",
+        "q": {
+          "tipo": "perBagno",
+          "n": 1
+        }
+      },
+      {
+        "v": [
+          "VEN26-11.03.16.04",
+          "VEN26-11.03.16.05"
+        ],
+        "nome": "Lavabo in vetrochina, con o senza semicolonna",
+        "q": {
+          "tipo": "perBagno",
+          "n": 1
+        }
+      },
+      {
+        "v": [
+          "VEN26-11.03.30.01",
+          "VEN26-11.03.30.02"
+        ],
+        "nome": "Piatto doccia, da 80x80 a 90x90",
+        "q": {
+          "tipo": "perBagno",
+          "n": 1
+        }
+      },
+      {
+        "v": [
+          "VEN26-11.03.02.01",
+          "VEN26-11.03.02.01"
+        ],
+        "q": {
+          "tipo": "perBagno",
+          "n": 1
+        }
+      },
+      {
+        "v": [
+          "VEN26-11.02.11.01",
+          "VEN26-11.02.11.01"
+        ],
+        "q": {
+          "tipo": "perBagno",
+          "n": 1
+        }
+      },
+      {
+        "v": [
+          "VEN26-11.02.11.02",
+          "VEN26-11.02.11.02"
+        ],
+        "q": {
+          "tipo": "perBagno",
+          "n": 1
+        }
+      },
+      {
+        "v": [
+          "VEN26-11.02.38.01",
+          "VEN26-11.02.38.01"
+        ],
+        "q": {
+          "tipo": "perBagno",
+          "n": 1
+        }
+      },
+      {
+        "v": [
+          "VEN26-11.02.03.01",
+          "VEN26-11.02.03.01"
+        ],
+        "q": {
+          "tipo": "perBagno",
+          "n": 1
+        }
+      },
+      {
+        "v": [
+          "VEN26-11.02.01.01",
+          "VEN26-11.02.01.01"
+        ],
+        "q": {
+          "tipo": "perBagno",
+          "n": 4
+        },
+        "ip": "P-CLI: 4 coppie di prese acqua"
+      },
+      {
+        "v": [
+          "VEN26-11.03.33.02",
+          "VEN26-11.03.33.07"
+        ],
+        "nome": "Scarichi in PE-HD, da D40 a D110",
+        "q": {
+          "tipo": "perBagno",
+          "n": 8
+        },
+        "ip": "P-CLI: 8 m di scarichi"
+      }
+    ]
+  },
+  "cucina": {
+    "etichetta": "Cucina (opere e impianti, senza arredo)",
+    "regola": "a corpo, una (P-MUSE)",
+    "righe": [
+      {
+        "v": [
+          "VEN26-01.05.15.00",
+          "VEN26-01.05.15.00"
+        ],
+        "q": {
+          "tipo": "fisso",
+          "n": 6
+        },
+        "ip": "P-CLI: 6 m² di rivestimento"
+      },
+      {
+        "v": [
+          "VEN26-01.14.04.a",
+          "VEN26-01.14.04.b"
+        ],
+        "nome": "Gres porcellanato, fornitura e posa (varianti a–b)",
+        "q": {
+          "tipo": "fisso",
+          "n": 6
+        },
+        "ip": "P-CLI: 6 m² di gres a parete"
+      },
+      {
+        "v": [
+          "VEN26-11.02.01.01",
+          "VEN26-11.02.01.01"
+        ],
+        "q": {
+          "tipo": "fisso",
+          "n": 1
+        }
+      },
+      {
+        "v": [
+          "VEN26-11.03.33.02",
+          "VEN26-11.03.33.04"
+        ],
+        "nome": "Scarico in PE-HD, da D40 a D63",
+        "q": {
+          "tipo": "fisso",
+          "n": 3
+        },
+        "ip": "P-CLI: 3 m di scarico"
+      },
+      {
+        "v": [
+          "VEN26-10.01.44.10",
+          "VEN26-10.01.44.18"
+        ],
+        "nome": "Punti presa, singola o doppia",
+        "q": {
+          "tipo": "fisso",
+          "n": 6
+        },
+        "ip": "P-CLI: 6 punti presa"
+      }
+    ]
+  },
+  "impianti": {
+    "etichetta": "Impianto elettrico",
+    "regola": "al m² di superficie (P-MUSE)",
+    "righe": [
+      {
+        "v": [
+          "VEN26-10.01.44.10",
+          "VEN26-10.01.44.03"
+        ],
+        "nome": "Punti luce e presa incassati",
+        "q": {
+          "tipo": "perM2",
+          "k": 0.5
+        },
+        "ip": "P-CLI: 0,5 punti per m²"
+      },
+      {
+        "v": [
+          "VEN26-10.01.56.02",
+          "VEN26-10.01.56.04"
+        ],
+        "nome": "Centralino da incasso, da 12 a 36 moduli",
+        "q": {
+          "tipo": "fisso",
+          "n": 1
+        },
+        "ip": "P-CLI: un centralino"
+      },
+      {
+        "v": [
+          "VEN26-10.01.13.02",
+          "VEN26-10.01.13.03"
+        ],
+        "nome": "Interruttori differenziali, da 25 a 40 A",
+        "q": {
+          "tipo": "fisso",
+          "n": 2
+        },
+        "ip": "P-CLI: due differenziali"
+      }
+    ]
+  },
+  "termici": {
+    "etichetta": "Impianto termico",
+    "regola": "a corpo (P-MUSE)",
+    "righe": [
+      {
+        "v": [
+          "VEN26-12.02.84a.01",
+          "VEN26-12.02.84a.02"
+        ],
+        "nome": "Pompa di calore aria/acqua, da 5 a 8 kW",
+        "q": {
+          "tipo": "fisso",
+          "n": 1
+        },
+        "ip": "P-CLI: pompa di calore 5–8 kW (non caldaia a gas: esclusa dalla detrazione)"
+      },
+      {
+        "v": [
+          "VEN26-12.02.48.02",
+          "VEN26-12.02.48.02"
+        ],
+        "q": {
+          "tipo": "perM2",
+          "k": 0.1
+        },
+        "ip": "P-CLI: 0,1 kW di radiatori per m²"
+      },
+      {
+        "v": [
+          "VEN26-12.02.75.02",
+          "VEN26-12.02.75.02"
+        ],
+        "q": {
+          "tipo": "perM2Ceil",
+          "k": 0.1
+        },
+        "ip": "P-CLI: una valvola ogni 10 m², per eccesso"
+      }
+    ]
+  },
+  "serramenti": {
+    "etichetta": "Serramenti",
+    "regola": "una finestra ogni 12 m², per eccesso (P-MUSE)",
+    "righe": [
+      {
+        "v": [
+          "VEN26-01.05.07.a",
+          "VEN26-01.05.07.a"
+        ],
+        "q": {
+          "tipo": "finestre",
+          "m2": 1.8
+        },
+        "ip": "P-CLI: 1,8 m² per finestra"
+      },
+      {
+        "v": [
+          "VEN26-01.25.25.c",
+          "VEN26-01.25.25.g"
+        ],
+        "nome": "Finestre in PVC, da 2 ante Uw ≤ 1,67 a 1 anta Uw ≤ 1,30",
+        "q": {
+          "tipo": "finestre",
+          "m2": 1.8
+        },
+        "ip": "P-CLI: 1,8 m² per finestra"
+      }
+    ]
+  },
+  "pavimenti": {
+    "etichetta": "Pavimenti",
+    "regola": "al m² sull’85% della superficie (P-MUSE)",
+    "righe": [
+      {
+        "v": [
+          "VEN26-01.05.21.c",
+          "VEN26-01.05.21.c"
+        ],
+        "q": {
+          "tipo": "perM2",
+          "k": 0.85
+        }
+      },
+      {
+        "v": [
+          "VEN26-01.13.07.00",
+          "VEN26-01.13.07.00"
+        ],
+        "q": {
+          "tipo": "perM2",
+          "k": 0.85
+        }
+      },
+      {
+        "v": [
+          "VEN26-01.14.04.a",
+          "VEN26-01.14.04.b"
+        ],
+        "nome": "Gres porcellanato, fornitura e posa (varianti a–b)",
+        "q": {
+          "tipo": "perM2",
+          "k": 0.85
+        }
+      }
+    ]
+  },
+  "tinteggiatura": {
+    "etichetta": "Tinteggiatura completa",
+    "regola": "m² di parete = 2,6 × superficie (P-MUSE)",
+    "righe": [
+      {
+        "v": [
+          "VEN26-01.28.05.a",
+          "VEN26-01.28.06.00"
+        ],
+        "nome": "Tinteggiatura con idropittura lavabile, da due a quattro mani",
+        "q": {
+          "tipo": "perM2",
+          "k": 2.6
+        }
+      }
+    ]
+  },
+  "cappotto": {
+    "etichetta": "Cappotto / facciata",
+    "regola": "m² di facciata indicati da chi compila; valore proposto 1,2 × superficie (P-MUSE)",
+    "avvertenza": "In condominio richiede la delibera dell’assemblea e il costo è la quota di competenza, non l’intera facciata.",
+    "righe": [
+      {
+        "v": [
+          "VEN26-01CAM.04.03.a",
+          "VEN26-01CAM.04.03.g"
+        ],
+        "nome": "Cappotto in EPS (CAM), varianti a–g",
+        "q": {
+          "tipo": "facciata"
+        },
+        "ip": "m² di facciata"
+      },
+      {
+        "v": [
+          "VEN26-21.01.85.a",
+          "VEN26-21.01.85.a"
+        ],
+        "q": {
+          "tipo": "facciata"
+        },
+        "ip": "P-CLI: ponteggio sulla stessa superficie, un mese"
+      }
+    ]
+  }
+};
+
+const FACCIATA_PROPOSTA = 1.2;
+// <PREZZI:fine>
+
+// Ipotesi di catena, non prezzi: IVA e accessori (decisioni Muse/Marco del 27/12/2026, Progetto 6).
+const IVA = {
+  "aliquota": 0.1,
+  "nota": "IVA 10% per interventi di recupero su abitazioni, applicata a tutte le voci."
+};
+const ACCESSORI = {
+  "aliquota": 0.1,
+  "etichetta": "Costi accessori e imprevisti",
+  "nota": "Copre solo in parte discarica, assistenze murarie, pratiche edilizie e tecnico."
+};
+// Regole di quantità ricavate (Progetto 6, P-MUSE); il motore le legge da qui.
+const QUANTITA = {
+  bagni: { soglia: 90, fino: 1, oltre: 2, scelte: [1, 2, 3],
+    nota: 'Automatico: 1 bagno fino a 90 m², 2 oltre (Progetto 6). La scelta manuale prevale (Muse, 27/12/2026).' },
+  m2PerFinestra: 12, // una finestra ogni 12 m², per eccesso
+};
+
+// Che cosa copre il +10% e che cosa resta fuori: testo definitivo della SPEC (Muse, 27/12/2026).
+// Aritmetica identica al Progetto 6; cambia solo la dicitura (FONTI.md §2.4).
+const COPERTURA_ACCESSORI = 'Imprevisti e accessori minori di cantiere.';
+const ESCLUSIONI = [
+  'parcelle tecniche e direzione lavori',
+  'oneri e diritti comunali',
+  'allacci',
+  'arredi, compreso l’arredo della cucina',
+  'trasloco e sistemazioni temporanee',
+  'opere strutturali e adeguamento sismico',
+  'bonifiche',
+  'maggiorazioni per vincoli o per accesso difficile al cantiere',
+];
+
+// <FISCALE:inizio>
+const FISCALE = {
+  dataVerifica: '2026-12-27',
+  tetto: 96000,
+  rate: 10,
+  base: 'spesa IVA compresa',
+  aliquote: {
+    2026: { principale: 0.50, altro: 0.36, validita: 'spese sostenute nel 2026', stato: 'in vigore',
+      fonte: 'art. 16 c. 1 D.L. 63/2013, testo modificato da L. 30/12/2025 n. 199, art. 1 c. 22 (GU n. 301 del 30/12/2025, S.O. n. 42)' },
+    2027: { principale: 0.36, altro: 0.30, validita: 'spese sostenute nel 2027', stato: 'legge vigente al 2026-12-27',
+      fonte: 'disciplina vigente al 2026-12-27; proroga 50%/36% nel ddl di bilancio 2027 (A.C. 3174-bis-A), approvato dalla Camera il 22/12/2026, non ancora legge',
+      nota: 'Salvo proroga in approvazione.' },
+  },
+};
+// <FISCALE:fine>
+
+// src/calcolo.js — funzioni pure. Nessun prezzo, aliquota o coefficiente è scritto qui: tutto arriva da dati.js.
+//
+// Arrotondamento (regola del Progetto 6, invariata):
+//  - quantità: m² × coefficiente senza arrotondamento, salvo il «per eccesso» dichiarato (finestre, valvole);
+//  - ogni riga: quantità × prezzo unitario, arrotondata al centesimo; totale per lavoro e somma lavori al centesimo;
+//  - catena passo-passo, per lato: accessori = lavori × 10% al centesimo; imponibile = lavori + accessori;
+//    IVA = imponibile × 10% al centesimo; totale = imponibile + IVA. Mai la moltiplicazione diretta per 1,21;
+//  - detrazione: min(totale IVA compresa, tetto) × aliquota al centesimo, per lato; rata = detrazione / 10 al centesimo;
+//  - al centesimo = metà per eccesso in valore assoluto;
+//  - in visualizzazione (S3): arrotondamento all'euro con Math.round, solo sul valore mostrato.
+//    I test lavorano sui valori al centesimo.
+// Forchette: il lato minimo usa solo i prezzi minimi, il lato massimo solo i massimi; nessun mescolamento.
+
+// toFixed(6) toglie l'errore di rappresentazione binaria (es. 5028,025 × 100 = 502802,49999…).
+const c2 = (x) => { const s = x < 0 ? -1 : 1; const v = Math.round(Number((Math.abs(x) * 100).toFixed(6))) / 100; return v === 0 ? 0 : s * v; };
+
+const pos = (x) => typeof x === 'number' && Number.isFinite(x) && x > 0;
+
+function bagniAutomatici(m2, D) { const b = D.QUANTITA.bagni; return m2 <= b.soglia ? b.fino : b.oltre; }
+function finestreAutomatiche(m2, D) { return Math.ceil(m2 / D.QUANTITA.m2PerFinestra); }
+
+// Quantità effettive: automatiche dalla superficie, sostituite da quelle del livello «Dettagli» quando date.
+// dettagli = { bagni, finestre, m2Serramenti, m2Pavimenti, m2Tinteggiatura, m2Facciata } (tutti facoltativi)
+function quantitaEffettive(m2, dettagli, D) {
+  const d = dettagli ?? {};
+  const m2Finestra = D.LAVORI.serramenti.righe[0].q.m2;
+  const auto = { bagni: bagniAutomatici(m2, D), finestre: finestreAutomatiche(m2, D) };
+  auto.m2Serramenti = auto.finestre * m2Finestra;
+  auto.m2Pavimenti = D.LAVORI.pavimenti.righe[0].q.k * m2;
+  auto.m2Tinteggiatura = D.LAVORI.tinteggiatura.righe[0].q.k * m2;
+  auto.m2Facciata = D.FACCIATA_PROPOSTA * m2;
+  if (d.bagni !== undefined && d.bagni !== null && !D.QUANTITA.bagni.scelte.includes(d.bagni)) throw new Error('numero di bagni non previsto');
+  const q = { bagni: d.bagni ?? auto.bagni, finestre: pos(d.finestre) ? d.finestre : auto.finestre };
+  q.m2Serramenti = pos(d.m2Serramenti) ? d.m2Serramenti : pos(d.finestre) ? q.finestre * m2Finestra : auto.m2Serramenti;
+  for (const k of ['m2Pavimenti', 'm2Tinteggiatura', 'm2Facciata']) q[k] = pos(d[k]) ? d[k] : auto[k];
+  const manuali = Object.keys(auto).filter((k) => q[k] !== auto[k]);
+  return { auto, q, manuali };
+}
+
+// Quantità di una riga. Le regole «al m²» del lavoro sostituito dai dettagli usano la superficie dichiarata.
+function quantitaRiga(chiave, r, m2, Q) {
+  const t = r.q.tipo;
+  if (t === 'fisso') return r.q.n;
+  if (t === 'perBagno') return r.q.n * Q.bagni;
+  if (t === 'finestre') return Q.m2Serramenti;
+  if (t === 'facciata') return Q.m2Facciata;
+  if (t === 'perM2' && chiave === 'pavimenti') return Q.m2Pavimenti;
+  if (t === 'perM2' && chiave === 'tinteggiatura') return Q.m2Tinteggiatura;
+  if (t === 'perM2') return r.q.k * m2;
+  if (t === 'perM2Ceil') return Math.ceil(r.q.k * m2);
+  throw new Error(`quantità sconosciuta: ${t}`);
+}
+
+function catena(lavori, D) {
+  const accessori = [c2(lavori[0] * D.ACCESSORI.aliquota), c2(lavori[1] * D.ACCESSORI.aliquota)];
+  const imponibile = [c2(lavori[0] + accessori[0]), c2(lavori[1] + accessori[1])];
+  const iva = [c2(imponibile[0] * D.IVA.aliquota), c2(imponibile[1] * D.IVA.aliquota)];
+  return { lavori, accessori, imponibile, iva, totale: [c2(imponibile[0] + iva[0]), c2(imponibile[1] + iva[1])] };
+}
+
+function detrazioneLato(spesa, anno, principale, D) {
+  const F = D.FISCALE; const a = F.aliquote[anno];
+  if (!a) throw new Error(`anno di pagamento non previsto: ${anno}`);
+  const aliquota = principale ? a.principale : a.altro;
+  const totale = c2(Math.min(spesa, F.tetto) * aliquota);
+  return { aliquota, tettoSuperato: spesa > F.tetto, totale, rata: c2(totale / F.rate) };
+}
+
+function detrazione(totale, anno, principale, D) {
+  const lati = [detrazioneLato(totale[0], anno, principale, D), detrazioneLato(totale[1], anno, principale, D)];
+  return { anno, principale, aliquota: lati[0].aliquota, nota: D.FISCALE.aliquote[anno].nota ?? null,
+    tettoSuperato: [lati[0].tettoSuperato, lati[1].tettoSuperato], detrazione: [lati[0].totale, lati[1].totale],
+    rata: [lati[0].rata, lati[1].rata], netto: [c2(totale[0] - lati[0].totale), c2(totale[1] - lati[1].totale)] };
+}
+
+// input = { m2, lavori: [chiavi di D.LAVORI], dettagli?, detrazione?: { anno, principale } }
+function calcola(input, D) {
+  const { m2, lavori } = input;
+  if (!pos(m2)) return { stato: 'superficie-non-valida' };
+  if (!Array.isArray(lavori) || lavori.length === 0) return { stato: 'nessun-lavoro' };
+  const QE = quantitaEffettive(m2, input.dettagli, D);
+  const dettaglio = []; let sub = [0, 0];
+  for (const chiave of Object.keys(D.LAVORI).filter((k) => lavori.includes(k))) {
+    const lav = D.LAVORI[chiave];
+    const righe = lav.righe.map((r) => {
+      const q = quantitaRiga(chiave, r, m2, QE.q); const [cMin, cMax] = r.v;
+      const p = [D.VOCI[cMin].prezzo, D.VOCI[cMax].prezzo];
+      return { codici: [cMin, cMax], descrizione: r.nome ?? D.VOCI[cMin].descrizione, um: D.VOCI[cMin].um, quantita: q, prezzo: p,
+        importo: [c2(q * p[0]), c2(q * p[1])] };
+    });
+    const tot = [c2(righe.reduce((s, r) => s + r.importo[0], 0)), c2(righe.reduce((s, r) => s + r.importo[1], 0))];
+    sub = [c2(sub[0] + tot[0]), c2(sub[1] + tot[1])];
+    dettaglio.push({ lavoro: chiave, etichetta: lav.etichetta, righe, lavori: tot, ivaCompresa: catena(tot, D).totale });
+  }
+  for (const k of lavori) if (!D.LAVORI[k]) throw new Error(`lavoro sconosciuto: ${k}`);
+  const C = catena(sub, D);
+  const out = { stato: 'ok', edizione: D.RIGA_EDIZIONE, quantita: QE, dettaglio, ...C };
+  if (input.detrazione) out.detrazione = detrazione(C.totale, input.detrazione.anno, input.detrazione.principale, D);
+  return out;
+}
+
+(function () {
+  var D = { EDIZIONE: EDIZIONE, RIGA_EDIZIONE: RIGA_EDIZIONE, NOTA_PREZZI: NOTA_PREZZI, VOCI: VOCI, LAVORI: LAVORI,
+    FACCIATA_PROPOSTA: FACCIATA_PROPOSTA, IVA: IVA, ACCESSORI: ACCESSORI, QUANTITA: QUANTITA,
+    COPERTURA_ACCESSORI: COPERTURA_ACCESSORI, ESCLUSIONI: ESCLUSIONI, FISCALE: FISCALE };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var grp = function (s) { return s.replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+  // Visualizzazione all'euro (regola dichiarata in testa a src/calcolo.js); cifra e valuta non si separano mai.
+  var eur = function (x) { return '<span class="nw">' + grp(String(Math.round(x))) + '&nbsp;€</span>'; };
+  var eurT = function (x) { return grp(String(Math.round(x))) + ' €'; };
+  var num = function (x) { var r = Math.round(x * 10) / 10; return grp(String(Math.trunc(r))) + (r % 1 ? ',' + String(Math.round(Math.abs(r % 1) * 10)) : ''); };
+  var pct = function (x) { return String(Math.round(x * 1000) / 10).replace('.', ',') + '%'; };
+  var forchetta = function (v) { return Math.round(v[0]) === Math.round(v[1]) ? eur(v[0]) : eur(v[0]) + ' – ' + eur(v[1]); };
+  var leggi = function (el) { var s = String(el.value).trim().replace(',', '.'); if (s === '') return null; var v = Number(s); return isFinite(v) ? v : NaN; };
+  var CONTATTI = 'https://giuliatobattistin.it/it/contatti';
+  var DGR_BREVE = 'DGR 486/2026';
+
+  // Icone SVG inline: stesso tratto (1,75) e stessa dimensione (24×24).
+  var P = 'fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"';
+  var ICONE = {
+    bagno: '<path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2Z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M8 19l-1 2M16 19l1 2"/>',
+    cucina: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16"/><circle cx="9" cy="6" r=".6"/><circle cx="13" cy="6" r=".6"/><path d="M8 13h8"/>',
+    impianti: '<path d="M13 2 5 13h6l-1 9 8-11h-6l1-9Z"/>',
+    termici: '<path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0Z"/><path d="M12 9v7"/>',
+    serramenti: '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M12 3v18M5 12h14"/>',
+    pavimenti: '<path d="M3 9 12 4l9 5-9 5-9-5Z"/><path d="M3 9v6l9 5 9-5V9"/><path d="M7.5 6.5l9 5"/>',
+    tinteggiatura: '<rect x="4" y="3" width="13" height="6" rx="1.5"/><path d="M17 6h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-7v3"/><rect x="10.5" y="14" width="3" height="7" rx="1"/>',
+    cappotto: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M2 21h20"/><path d="M9 20v-5h6v5"/>'
+  };
+  var svg = function (k) { return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" ' + P + '>' + ICONE[k] + '</svg>'; };
+
+  // Testi delle spunte (SPEC §4, da sottoporre a Marco in S3). Le percentuali vengono da dati.js.
+  var kPav = D.LAVORI.pavimenti.righe[0].q.k;
+  var SPUNTE = {
+    bagno: ['Rifare il bagno', 'Demolizioni, impianti, sanitari e rubinetterie.'],
+    cucina: ['Rifare la cucina', 'Opere e impianti. Arredo ed elettrodomestici esclusi.'],
+    impianti: ['Impianto elettrico nuovo', 'Rifacimento a punti luce e presa, con quadro.'],
+    termici: ['Riscaldamento a pompa di calore', 'Nuovo impianto termico con radiatori.'],
+    serramenti: ['Serramenti nuovi', 'Finestre stimate in automatico dai metri quadri.'],
+    pavimenti: ['Pavimenti nuovi', 'Calcolati sul ' + pct(kPav) + ' della superficie della casa.'],
+    tinteggiatura: ['Tinteggiare tutta la casa', 'Pareti e soffitti.'],
+    cappotto: ['Cappotto termico', 'Sulla facciata, stimata dai metri quadri (' + num(D.FACCIATA_PROPOSTA) + ' volte la superficie).']
+  };
+  $('lavori').innerHTML = Object.keys(D.LAVORI).map(function (k) {
+    return '<label class="lav"><input type="checkbox" name="lav" value="' + k + '">' + svg(k) +
+      '<span><span class="t">' + esc(SPUNTE[k][0]) + '</span><span class="s">' + esc(SPUNTE[k][1]) + '</span></span></label>';
+  }).join('');
+  $('bagni').innerHTML = D.QUANTITA.bagni.scelte.map(function (n) {
+    return '<label class="choice"><input type="radio" name="bagni" value="' + n + '"> ' + n + '</label>';
+  }).join('');
+  $('w-cond').textContent = D.LAVORI.cappotto.avvertenza;
+
+  var CAMPI = [
+    { id: 'finestre', label: 'Numero di finestre', k: 'finestre', serve: 'serramenti', um: '' },
+    { id: 'm2Serramenti', label: 'Metri quadri di serramento', k: 'm2Serramenti', serve: 'serramenti', um: '\u00a0m²' },
+    { id: 'm2Pavimenti', label: 'Superficie dei pavimenti', k: 'm2Pavimenti', serve: 'pavimenti', um: '\u00a0m²' },
+    { id: 'm2Tinteggiatura', label: 'Superficie da tinteggiare', k: 'm2Tinteggiatura', serve: 'tinteggiatura', um: '\u00a0m²' },
+    { id: 'm2Facciata', label: 'Metri quadri di facciata per il cappotto', k: 'm2Facciata', serve: 'cappotto', um: '\u00a0m²' }
+  ];
+  $('campi-dettagli').innerHTML = CAMPI.map(function (c) {
+    return '<div class="field" id="w-' + c.id + '"><label for="d-' + c.id + '">' + esc(c.label) + '</label>' +
+      '<input type="number" id="d-' + c.id + '" min="0" step="any" inputmode="decimal" aria-describedby="h-' + c.id + ' e-' + c.id + '">' +
+      '<span class="field-error" id="e-' + c.id + '" role="alert" hidden></span><span class="hint" id="h-' + c.id + '"></span></div>';
+  }).join('');
+
+  var bagniManuale = null; // la scelta manuale prevale e non viene riscritta dalla superficie
+  var setErr = function (el, msg) {
+    var e = $('e-' + el.id.replace(/^d-/, '')); el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    e.textContent = msg || ''; e.hidden = !msg;
+  };
+  var scelti = function () { return [].slice.call(document.querySelectorAll('input[name=lav]:checked')).map(function (i) { return i.value; }); };
+  var radio = function (n) { var r = document.querySelector('input[name=' + n + ']:checked'); return r ? r.value : null; };
+
+  function leggiInput() {
+    var m2 = leggi($('m2')); var okM2 = m2 !== null && m2 > 0;
+    setErr($('m2'), m2 === null ? '' : !okM2 ? 'Scrivi una superficie maggiore di zero, in metri quadri.' : '');
+    var lavori = scelti(); var dettagli = {}; var erroreDett = false;
+    if (bagniManuale !== null) dettagli.bagni = bagniManuale;
+    CAMPI.forEach(function (c) {
+      var el = $('d-' + c.id); var v = leggi(el);
+      var bad = v !== null && !(v > 0) || (c.id === 'finestre' && v !== null && v > 0 && v % 1 !== 0);
+      setErr(el, bad ? (c.id === 'finestre' ? 'Scrivi un numero intero di finestre, maggiore di zero.' : 'Scrivi un valore maggiore di zero, oppure lascia vuoto.') : '');
+      if (bad) erroreDett = true; else if (v !== null) dettagli[c.k] = v;
+    });
+    return { m2: okM2 ? m2 : null, m2Vuoto: m2 === null, lavori: lavori, dettagli: dettagli, erroreDett: erroreDett };
+  }
+
+  function syncForm(I) {
+    var lav = I.lavori;
+    $('w-bagni').hidden = lav.indexOf('bagno') < 0;
+    $('w-cond').hidden = lav.indexOf('cappotto') < 0;
+    var auto = I.m2 ? quantitaEffettive(I.m2, {}, D).auto : null;
+    var nb = bagniManuale !== null ? bagniManuale : auto ? auto.bagni : D.QUANTITA.bagni.fino;
+    document.querySelectorAll('input[name=bagni]').forEach(function (r) { r.checked = Number(r.value) === nb; });
+    $('h-bagni').textContent = auto
+      ? (bagniManuale !== null ? 'Scelto da te. In automatico, per ' + num(I.m2) + ' m², sarebbero ' + auto.bagni + '.'
+        : 'In automatico: ' + auto.bagni + (auto.bagni === 1 ? ' bagno' : ' bagni') + ' per ' + num(I.m2) + ' m² (1 fino a ' + D.QUANTITA.bagni.soglia + ' m², 2 oltre). Puoi cambiarlo.')
+      : 'In automatico dalla superficie: 1 bagno fino a ' + D.QUANTITA.bagni.soglia + ' m², 2 oltre. Puoi cambiarlo.';
+    CAMPI.forEach(function (c) {
+      $('w-' + c.id).hidden = lav.indexOf(c.serve) < 0;
+      var el = $('d-' + c.id);
+      el.placeholder = auto ? num(auto[c.k]) : '';
+      $('h-' + c.id).textContent = auto ? 'Valore automatico che stai sostituendo: ' + num(auto[c.k]) + c.um + '.' : 'Inserisci prima la superficie.';
+    });
+    var nessunDett = CAMPI.every(function (c) { return lav.indexOf(c.serve) < 0; });
+    $('campi-dettagli').previousElementSibling.textContent = nessunDett
+      ? 'Spunta serramenti, pavimenti, tinteggiatura o cappotto per correggerne le quantità.'
+      : 'Ogni campo mostra il valore ricavato in automatico che sostituisci. Lascia vuoto per usare quello automatico.';
+    var a27 = D.FISCALE.aliquote[2027];
+    $('h-anno').textContent = a27.nota ? 'Per il 2027 si applicano le aliquote della legge oggi in vigore. ' + a27.nota : '';
+  }
+
+  var NOMI_Q = { bagni: 'bagni', finestre: 'finestre', m2Serramenti: 'm² di serramento', m2Pavimenti: 'm² di pavimenti', m2Tinteggiatura: 'm² da tinteggiare', m2Facciata: 'm² di facciata' };
+  // Quantità corrette a mano, solo fra quelle dei lavori scelti; i m² di serramento ricavati dalle finestre non contano a parte.
+  function manuali(Q) {
+    var serve = { bagni: 'bagno', finestre: 'serramenti', m2Serramenti: 'serramenti', m2Pavimenti: 'pavimenti', m2Tinteggiatura: 'tinteggiatura', m2Facciata: 'cappotto' };
+    var lav = scelti();
+    return Q.manuali.filter(function (k) { return lav.indexOf(serve[k]) >= 0 && !(k === 'm2Serramenti' && Q.manuali.indexOf('finestre') >= 0 && $('d-m2Serramenti').value === ''); })
+      .map(function (k) { return NOMI_Q[k] + ' ' + num(Q.q[k]) + ' (automatico ' + num(Q.auto[k]) + ')'; });
+  }
+
+  function qTesto(k, Q) {
+    var q = Q.q;
+    switch (k) {
+      case 'bagno': return q.bagni + (q.bagni === 1 ? ' bagno' : ' bagni');
+      case 'cucina': return 'a corpo, senza arredo';
+      case 'impianti': return num(D.LAVORI.impianti.righe[0].q.k * 1 * (Q.m2)) + ' punti luce e presa';
+      case 'termici': return num(D.LAVORI.termici.righe[1].q.k * Q.m2) + ' kW di radiatori, pompa di calore';
+      case 'serramenti': return q.finestre + (q.finestre === 1 ? ' finestra' : ' finestre') + ', circa ' + num(q.m2Serramenti) + '\u00a0m²';
+      case 'pavimenti': return num(q.m2Pavimenti) + '\u00a0m²';
+      case 'tinteggiatura': return num(q.m2Tinteggiatura) + ' m² di pareti e soffitti';
+      case 'cappotto': return num(q.m2Facciata) + ' m² di facciata';
+    }
+    return '';
+  }
+
+  var LIMITI = 'Questa è una stima di massima, calcolata sui prezzi del Prezzario regionale del Veneto, aggiornamento ' + D.EDIZIONE.edizione + ', ' + DGR_BREVE +
+    ': non è un preventivo. I prezzi reali dei lavori dipendono dallo stato effettivo dell’immobile, dai materiali scelti e dall’impresa che li esegue, e possono discostarsi anche in misura sensibile da questa forchetta. Restano fuori dalla stima le voci elencate in "Che cosa resta fuori". Per una cifra su cui decidere serve il sopralluogo e il computo di un tecnico. Le detrazioni indicate seguono le regole in vigore per l’anno di pagamento scelto e richiedono i requisiti e la capienza fiscale previsti dalla legge: per il tuo caso concreto, confrontati con il tuo commercialista.';
+  var RIGA_ED = 'Prezzi: Prezzario regionale del Veneto, aggiornamento ' + D.EDIZIONE.edizione + ', ' + DGR_BREVE;
+
+  function render() {
+    var I = leggiInput(); syncForm(I);
+    var el = $('res'); var h = [];
+    if (!I.m2) { el.innerHTML = '<p class="invito">' + (I.m2Vuoto ? 'Inserisci la superficie della casa in metri quadri per vedere la stima.' : 'Correggi la superficie per vedere la stima.') + '</p>'; return; }
+    if (!I.lavori.length) { el.innerHTML = '<p class="invito">Scegli almeno un lavoro per vedere quanto mettere a budget.</p>'; return; }
+    if (I.erroreDett) { el.innerHTML = '<p class="invito">Correggi i valori segnalati nei dettagli per vedere la stima.</p>'; return; }
+    var detrAperta = $('detr').open;
+    var input = { m2: I.m2, lavori: I.lavori, dettagli: I.dettagli };
+    if (detrAperta) input.detrazione = { anno: Number(radio('anno')), principale: radio('princ') === 'si' };
+    var r = calcola(input, D); r.quantita.m2 = I.m2;
+
+    h.push('<p class="print-only riga-stampa">Riepilogo del ' + new Date().toLocaleDateString('it-IT') + ' · Giuliato&amp;Battistin · Quanto costa ristrutturare?</p>');
+    h.push('<div class="totale"><p class="kicker">Da mettere a budget, IVA compresa</p><span class="big">' + forchetta(r.totale) + '</span>' +
+      '<span class="edizione">' + esc(RIGA_ED) + '</span></div>');
+    h.push('<p class="print-only sheet-note">Superficie: ' + num(I.m2) + ' m²' + (manuali(r.quantita).length ? ' · quantità corrette a mano: ' + esc(manuali(r.quantita).join('; ')) : '') + '</p>');
+
+    h.push('<h2>Da dove nasce il totale</h2><div class="tbl-wrap"><table><thead><tr><th scope="col">Lavoro</th><th scope="col" class="q">Quantità usata</th><th scope="col">IVA compresa</th></tr></thead><tbody>');
+    r.dettaglio.forEach(function (d) {
+      h.push('<tr><td>' + esc(SPUNTE[d.lavoro][0]) + '</td><td class="q">' + esc(qTesto(d.lavoro, r.quantita)) + '</td><td>' + forchetta(d.ivaCompresa) + '</td></tr>');
+    });
+    h.push('</tbody></table></div>');
+    if (r.dettaglio.length > 1) h.push('<p class="sheet-note">Le singole voci sono arrotondate all’euro: la loro somma può differire di qualche euro dal totale.</p>');
+
+    h.push('<h2>Come si arriva al totale</h2><div class="tbl-wrap"><table><thead><tr><th scope="col">Passaggio</th><th scope="col">Minimo</th><th scope="col">Massimo</th></tr></thead><tbody>' +
+      '<tr><td>Lavori, ai prezzi del Prezzario</td><td>' + eur(r.lavori[0]) + '</td><td>' + eur(r.lavori[1]) + '</td></tr>' +
+      '<tr><td>Più ' + pct(D.ACCESSORI.aliquota) + ' per imprevisti e accessori di cantiere</td><td>' + eur(r.accessori[0]) + '</td><td>' + eur(r.accessori[1]) + '</td></tr>' +
+      '<tr><td>Più IVA al ' + pct(D.IVA.aliquota) + '</td><td>' + eur(r.iva[0]) + '</td><td>' + eur(r.iva[1]) + '</td></tr>' +
+      '<tr class="strong"><td>Totale IVA compresa</td><td>' + eur(r.totale[0]) + '</td><td>' + eur(r.totale[1]) + '</td></tr></tbody></table></div>');
+
+    h.push('<div class="due"><div><h3>Che cosa è incluso</h3><ul class="list">' +
+      '<li>Le opere e gli impianti dei lavori scelti, a prezzi del Prezzario: fornitura, posa, spese generali e utile dell’impresa.</li>' +
+      '<li>Il ' + pct(D.ACCESSORI.aliquota) + ' in più copre ' + esc(D.COPERTURA_ACCESSORI.charAt(0).toLowerCase() + D.COPERTURA_ACCESSORI.slice(1)) + '</li>' +
+      '<li>L’IVA al ' + pct(D.IVA.aliquota) + ', l’aliquota dei lavori di recupero sulle abitazioni.</li></ul></div>' +
+      '<div><h3>Che cosa resta fuori</h3><ul class="list">' + D.ESCLUSIONI.map(function (x) { return '<li>' + esc(x.charAt(0).toUpperCase() + x.slice(1)) + '.</li>'; }).join('') + '</ul></div></div>');
+    if (I.lavori.indexOf('cappotto') >= 0) h.push('<p class="avv">' + esc(D.LAVORI.cappotto.avvertenza) + '</p>');
+
+    if (r.detrazione) {
+      var t = r.detrazione; var F = D.FISCALE;
+      h.push('<div class="detr"><h2>Detrazione fiscale, a parte dal costo</h2>' +
+        '<p class="sheet-note">Anno ' + t.anno + ', ' + (t.principale ? 'abitazione principale' : 'altri casi') + ': aliquota ' + pct(t.aliquota) + ' sulla spesa IVA compresa, fino a ' + eurT(F.tetto) + ' di spesa.' + (t.nota ? ' ' + esc(t.nota) : '') + '</p>' +
+        '<div class="cards"><div class="card"><p class="kicker">Detrazione totale</p><span class="v">' + forchetta(t.detrazione) + '</span><small>recuperata in ' + F.rate + ' anni</small></div>' +
+        '<div class="card"><p class="kicker">Costo dopo la detrazione</p><span class="v">' + forchetta(t.netto) + '</span><small>il costo IVA compresa, meno la detrazione</small></div>' +
+        '<div class="card"><p class="kicker">Rata annuale media</p><span class="v">' + forchetta(t.rata) + '</span><small>per ' + F.rate + ' anni</small></div></div>' +
+        (t.tettoSuperato[0] || t.tettoSuperato[1] ? '<p class="avv">' + (t.tettoSuperato[0] ? 'La spesa supera' : 'Sul lato alto della forchetta la spesa supera') + ' il tetto di ' + eurT(F.tetto) + ': la detrazione si ferma a ' + eurT(F.tetto * t.aliquota) + ', quella calcolata sul tetto.</p>' : '') +
+        '<p class="sheet-note">La detrazione non riduce quanto paghi all’impresa: la recuperi dalle imposte in ' + F.rate + ' rate annuali di pari importo, e solo se hai imposte sufficienti ogni anno.</p></div>');
+    } else {
+      h.push('<p class="rimando no-print">Vuoi vedere anche il costo dopo la detrazione fiscale? Apri il passo 3, <a href="#detr" id="apri-detr">La detrazione</a>.</p>');
+    }
+
+    h.push('<div class="chiusura"><p class="limiti">' + esc(LIMITI) + '</p>');
+    h.push('<p class="sheet-note">' + esc(D.NOTA_PREZZI) + ' I prezzi sono pensati per gli appalti pubblici: in un cantiere privato possono risultare più alti o più bassi.</p>');
+    h.push('<div class="actions no-print"><button type="button" class="btn btn-secondary" id="btn-print">Stampa o salva il riepilogo</button>' +
+      '<a class="btn btn-link" href="' + CONTATTI + '" target="_top" rel="noopener">Chiedi una valutazione riservata o un sopralluogo con un tecnico partner</a></div>');
+    h.push('<div class="contatti">Giuliato&amp;Battistin agenzia immobiliare · Corso SS. Felice e Fortunato 29, 36100 Vicenza · mgiuliato@giuliatobattistin.it · www.giuliatobattistin.it</div></div>');
+    el.innerHTML = h.join('');
+    $('btn-print').addEventListener('click', function () { window.print(); });
+    var a = $('apri-detr'); if (a) a.addEventListener('click', function (e) { e.preventDefault(); $('detr').open = true; $('detr').querySelector('summary').focus(); render(); });
+  }
+
+  $('f').addEventListener('input', function (e) { if (e.target.name === 'bagni') bagniManuale = Number(e.target.value); render(); });
+  $('f').addEventListener('change', render);
+  $('f').addEventListener('submit', function (e) { e.preventDefault(); });
+  $('detr').addEventListener('toggle', render);
+  $('btn-auto').addEventListener('click', function () {
+    bagniManuale = null; CAMPI.forEach(function (c) { $('d-' + c.id).value = ''; }); render();
+  });
+  render();
+
+  // Altezza dinamica nell'iframe — stesso protocollo delle utility pubblicate
+  (function () {
+    if (window.parent === window) return;
+    var last = 0;
+    var send = function () {
+      var height = Math.ceil(document.body.getBoundingClientRect().height);
+      if (height && height !== last) { last = height; window.parent.postMessage({ source: 'gb-calcolatore', type: 'height', height: height }, '*'); }
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.body);
+    window.addEventListener('load', send); send();
+  })();
+})();
+
+</script>
+</body>
+</html>

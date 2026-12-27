@@ -1,0 +1,73 @@
+{
+  "375": {
+    "tagli": [],
+    "colonneSpunte": 1,
+    "rigaTotale": "1,1 righe del box: 30"
+  },
+  "768": {
+    "tagli": [],
+    "colonneSpunte": 2,
+    "rigaTotale": "1,1 righe del box: 44"
+  },
+  "1024": {
+    "tagli": [],
+    "colonneSpunte": 3,
+    "rigaTotale": "1,1 righe del box: 46"
+  },
+  "1440": {
+    "tagli": [],
+    "colonneSpunte": 3,
+    "rigaTotale": "1,1 righe del box: 46"
+  },
+  "vuota": "Inserisci la superficie della casa in metri quadri per vedere la stima.",
+  "negativa": [
+    "Scrivi una superficie maggiore di zero, in metri quadri.",
+    "Correggi la superficie per vedere la stima.",
+    false
+  ],
+  "senzaLavori": "Scegli almeno un lavoro per vedere quanto mettere a budget.",
+  "F1": [
+    "5.028 € – 7.018 €",
+    "2.514 € – 3.509 € | 2.514 € – 3.509 € | 251 € – 351 €"
+  ],
+  "bagniManuale": [
+    "3",
+    "Scelto da te. In automatico, per 150 m², sarebbero 2."
+  ],
+  "bagniRipristino": "2",
+  "tab": [
+    "m2 [fuoco visibile]",
+    "lav=bagno [fuoco visibile]",
+    "lav=cucina [fuoco visibile]",
+    "lav=impianti [fuoco visibile]",
+    "lav=termici [fuoco visibile]",
+    "lav=serramenti [fuoco visibile]",
+    "lav=pavimenti [fuoco visibile]",
+    "lav=tinteggiatura [fuoco visibile]",
+    "lav=cappotto [fuoco visibile]",
+    "SUMMARY [fuoco visibile]",
+    "SUMMARY [fuoco visibile]",
+    "m2 [fuoco visibile]",
+    "lav=bagno [fuoco visibile]",
+    "lav=cucina [fuoco visibile]",
+    "lav=impianti [fuoco visibile]",
+    "lav=termici [fuoco visibile]"
+  ],
+  "spazioSpunta": true,
+  "cursori": [],
+  "reducedMotion": [],
+  "iframe": {
+    "embedded": true,
+    "h1": "none",
+    "brand": "none",
+    "messaggi": [
+      1326,
+      3277
+    ],
+    "altezzaIframe": "3277px",
+    "altezzaBody": 3277,
+    "primaDellaModifica": [
+      1326
+    ]
+  }
+}

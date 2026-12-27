@@ -1,0 +1,19 @@
+13.10:1  OK  testo 88% bianco su pannello #0D1F31
+ 9.11:1  OK  testo secondario 72% su pannello #0D1F31
+ 8.15:1  OK  testo secondario 72% su spunta attiva (menta 8% su #0D1F31)
+14.42:1  OK  titolo spunta bianco su spunta attiva
+ 8.58:1  OK  accento #32D296 (icone) su pannello #0D1F31
+ 6.59:1  OK  testo 72% su sfondo pagina #2C3E50 (sottotitolo)
+ 8.22:1  OK  errore #FF9B8F su pannello #0D1F31
+12.12:1  OK  avviso #FFD3B5 su pannello #0D1F31
+ 4.46:1  SOTTO 4,5  segnaposto campi (Chrome, ~54% bianco) su #2C3E50
+ 5.47:1  OK  bianco su bottone primario #0F766E
+ 5.47:1  OK  primario #0F766E su foglio bianco
+10.98:1  OK  testo scuro #2C3E50 su foglio bianco
+ 5.81:1  OK  testo #56677A su foglio bianco
+ 5.36:1  OK  testo #56677A su #F4F6F8 (schede, limiti)
+ 5.25:1  OK  primario #0F766E su #F0FDFA (riquadro detrazione)
+ 5.57:1  OK  #56677A su #F0FDFA
+ 8.83:1  OK  avviso #7C2D12 su #FFF7ED
+15.17:1  OK  testo stampa #1B2733 su bianco
+segnaposto 62%: 5.36:1

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0D1F31">
+<meta name="description" content="Stima di massima del costo dei lavori di ristrutturazione, IVA compresa, sui prezzi del Prezzario regionale del Veneto.">
+<script>try{if(window.self!==window.top)document.documentElement.classList.add("embedded")}catch(e){document.documentElement.classList.add("embedded")}</script>
+<title>Quanto costa ristrutturare? — Giuliato&amp;Battistin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/*STILE_COMUNE*/
+/*STILE*/
+</style>
+</head>
+<body>
+<main class="container">
+<header class="page-head">
+  <p class="brand">Giuliato&amp;Battistin · Utility</p>
+  <h1>Quanto costa ristrutturare?</h1>
+  <p class="subtitle">Quanto mettere a budget per i lavori di una casa: una forchetta IVA compresa, voce per voce, prima di parlare con una banca o con un’impresa.</p>
+</header>
+
+<form id="f" novalidate autocomplete="off">
+  <fieldset class="wide passo">
+    <legend><span class="n" aria-hidden="true">1</span> La casa</legend>
+    <div class="field campo-m2">
+      <label for="m2">Superficie in metri quadri</label>
+      <input type="number" id="m2" name="m2" min="1" step="1" inputmode="decimal" placeholder="Es. 90…" aria-describedby="e-m2 h-m2">
+      <span class="field-error" id="e-m2" role="alert" hidden></span>
+      <span class="hint" id="h-m2">L’unico dato da inserire: tutte le quantità si ricavano da qui.</span>
+    </div>
+  </fieldset>
+
+  <fieldset class="wide passo">
+    <legend><span class="n" aria-hidden="true">2</span> I lavori</legend>
+    <div class="lavori" id="lavori"></div>
+    <div class="field bagni" id="w-bagni">
+      <span class="choices-label" id="l-bagni">Quanti bagni rifare</span>
+      <div class="seg seg-corto" role="radiogroup" aria-labelledby="l-bagni" aria-describedby="h-bagni" id="bagni"></div>
+      <span class="hint" id="h-bagni"></span>
+    </div>
+    <p class="warn" id="w-cond" hidden></p>
+
+    <details class="box" id="dettagli">
+      <summary>Dettagli <span class="facolt">facoltativo: correggi le quantità stimate</span></summary>
+      <p class="hint">Ogni campo mostra il valore ricavato in automatico che sostituisci. Lascia vuoto per usare quello automatico.</p>
+      <div class="grid2" id="campi-dettagli"></div>
+      <button type="button" class="btn btn-ghost" id="btn-auto">Torna ai valori automatici</button>
+    </details>
+  </fieldset>
+
+  <fieldset class="wide passo">
+    <legend><span class="n" aria-hidden="true">3</span> La detrazione <span class="facolt">facoltativo</span></legend>
+    <details class="box" id="detr">
+      <summary>Mostra anche il costo dopo la detrazione fiscale</summary>
+      <div class="grid2">
+        <div class="field">
+          <span class="choices-label" id="l-princ">È la casa in cui vivi o che comprerai per viverci?</span>
+          <div class="seg" role="radiogroup" aria-labelledby="l-princ">
+            <label class="choice"><input type="radio" name="princ" value="si" checked> Sì</label>
+            <label class="choice"><input type="radio" name="princ" value="no"> No</label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="choices-label" id="l-anno">In che anno pagherai i lavori?</span>
+          <div class="seg" role="radiogroup" aria-labelledby="l-anno" aria-describedby="h-anno">
+            <label class="choice"><input type="radio" name="anno" value="2026"> 2026</label>
+            <label class="choice"><input type="radio" name="anno" value="2027" checked> 2027</label>
+          </div>
+          <span class="hint" id="h-anno"></span>
+        </div>
+      </div>
+    </details>
+  </fieldset>
+</form>
+
+<section class="results" id="res" aria-live="polite" aria-atomic="false"></section>
+</main>
+
+<script>
+/*DATI*/
+/*CALCOLO*/
+/*UI*/
+</script>
+</body>
+</html>
