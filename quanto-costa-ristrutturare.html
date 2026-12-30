@@ -1163,7 +1163,6 @@ function calcola(input, D) {
   var leggi = function (el) { var s = String(el.value).trim().replace(',', '.'); if (s === '') return null; var v = Number(s); return isFinite(v) ? v : NaN; };
   var CAL = 'https://cal.com/marco-giuliato-rhqsn0/valutazione-riservata';
   var WA = 'https://wa.me/390444525447?text=Buongiorno%2C%20ho%20usato%20lo%20strumento%20%C2%ABQuanto%20costa%20ristrutturare%3F%C2%BB%20sul%20vostro%20sito%20e%20vorrei%20parlarne.';
-  var totPrec = [0, 0];
   var DGR_BREVE = 'DGR 486/2026';
 
   // Icone SVG inline: stesso tratto (1,75) e stessa dimensione (24×24).
@@ -1344,12 +1343,22 @@ function calcola(input, D) {
       '<a class="btn btn-link" href="' + CAL + '" target="_top" rel="noopener">Chiedi una valutazione riservata</a>' +
       '<a class="btn btn-link" href="' + WA + '" target="_top" rel="noopener">Scrivici su WhatsApp</a></div>');
     h.push('<div class="contatti">Giuliato&amp;Battistin agenzia immobiliare · Corso SS. Felice e Fortunato 29, 36100 Vicenza · mgiuliato@giuliatobattistin.it · www.giuliatobattistin.it</div></div>');
+    // Cifre visibili prima del ridisegno: l'animazione riparte da lì, anche se interrotta a metà.
+    var leggiNw = function (box) { return box ? [].map.call(box.querySelectorAll('.nw'), function (n) { return Number(n.textContent.replace(/\D/g, '')); }) : null; };
+    var vis = { totale: leggiNw(el.querySelector('.totale .big')) };
+    var vv = el.querySelectorAll('.detr .card .v'); vis.detrazione = leggiNw(vv[0]); vis.netto = leggiNw(vv[1]); vis.rata = leggiNw(vv[2]);
     el.innerHTML = h.join('');
     // Motion kit: la cifra del totale scorre dal valore precedente; testo finale identico al formatter eur.
     var fmt = function (x) { return grp(String(Math.round(x))) + '\u00a0€'; };
-    var celle = el.querySelectorAll('.totale .big .nw');
-    for (var i = 0; i < celle.length; i++) GBMotion.animateNumber(celle[i], r.totale[i], { from: totPrec[i], format: fmt, duration: 1600 });
-    totPrec = [r.totale[0], r.totale[1]];
+    var anima = function (chiave, box, v) {
+      if (!box) return; var celle = box.querySelectorAll('.nw'); var p = vis[chiave] && vis[chiave].length ? vis[chiave] : [0, 0]; if (p.length === 1) p = [p[0], p[0]];
+      for (var i = 0; i < celle.length; i++) GBMotion.animateNumber(celle[i], v[i], { from: p[i], format: fmt, duration: 1600 });
+    };
+    anima('totale', el.querySelector('.totale .big'), r.totale);
+    if (r.detrazione) {
+      var v = el.querySelectorAll('.detr .card .v');
+      anima('detrazione', v[0], r.detrazione.detrazione); anima('netto', v[1], r.detrazione.netto); anima('rata', v[2], r.detrazione.rata);
+    }
     $('btn-print').addEventListener('click', function () { window.print(); });
     var a = $('apri-detr'); if (a) a.addEventListener('click', function (e) { e.preventDefault(); $('detr').open = true; $('detr').querySelector('summary').focus(); render(); });
   }
