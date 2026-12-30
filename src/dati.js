@@ -762,9 +762,8 @@ export const FISCALE = {
   aliquote: {
     2026: { principale: 0.50, altro: 0.36, validita: 'spese sostenute nel 2026', stato: 'in vigore',
       fonte: 'art. 16 c. 1 D.L. 63/2013, testo modificato da L. 30/12/2025 n. 199, art. 1 c. 22 (GU n. 301 del 30/12/2025, S.O. n. 42)' },
-    2027: { principale: 0.36, altro: 0.30, validita: 'spese sostenute nel 2027', stato: 'legge vigente al 2026-12-27',
-      fonte: 'disciplina vigente al 2026-12-27; proroga 50%/36% nel ddl di bilancio 2027 (A.C. 3174-bis-A), approvato dalla Camera il 22/12/2026, non ancora legge',
-      nota: 'Salvo proroga in approvazione.' },
+    2027: { principale: 0.50, altro: 0.36, validita: 'spese sostenute nel 2027', stato: 'in vigore',
+      fonte: 'legge di bilancio 2027, art. 1 c. 19 (A.C. 3174-bis-A, A.S. 2132): proroga per il 2027 di 50% abitazione principale e 36% altri casi, tetto 96.000 €' },
   },
 };
 // <FISCALE:fine>

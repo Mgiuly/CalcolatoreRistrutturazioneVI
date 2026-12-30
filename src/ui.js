@@ -12,7 +12,9 @@
   var pct = function (x) { return String(Math.round(x * 1000) / 10).replace('.', ',') + '%'; };
   var forchetta = function (v) { return Math.round(v[0]) === Math.round(v[1]) ? eur(v[0]) : eur(v[0]) + ' – ' + eur(v[1]); };
   var leggi = function (el) { var s = String(el.value).trim().replace(',', '.'); if (s === '') return null; var v = Number(s); return isFinite(v) ? v : NaN; };
-  var CONTATTI = 'https://giuliatobattistin.it/it/contatti';
+  var CAL = 'https://cal.com/marco-giuliato-rhqsn0/valutazione-riservata';
+  var WA = 'https://wa.me/390444525447?text=Buongiorno%2C%20ho%20usato%20lo%20strumento%20%C2%ABQuanto%20costa%20ristrutturare%3F%C2%BB%20sul%20vostro%20sito%20e%20vorrei%20parlarne.';
+  var totPrec = [0, 0];
   var DGR_BREVE = 'DGR 486/2026';
 
   // Icone SVG inline: stesso tratto (1,75) e stessa dimensione (24×24).
@@ -135,7 +137,7 @@
   }
 
   var LIMITI = 'Questa è una stima di massima, calcolata sui prezzi del Prezzario regionale del Veneto, aggiornamento ' + D.EDIZIONE.edizione + ', ' + DGR_BREVE +
-    ': non è un preventivo. I prezzi reali dei lavori dipendono dallo stato effettivo dell’immobile, dai materiali scelti e dall’impresa che li esegue, e possono discostarsi anche in misura sensibile da questa forchetta. Restano fuori dalla stima le voci elencate in "Che cosa resta fuori". Per una cifra su cui decidere serve il sopralluogo e il computo di un tecnico. Le detrazioni indicate seguono le regole in vigore per l’anno di pagamento scelto e richiedono i requisiti e la capienza fiscale previsti dalla legge: per il tuo caso concreto, confrontati con il tuo commercialista.';
+    ': non è un preventivo. I prezzi reali dei lavori dipendono dallo stato effettivo dell’immobile, dai materiali scelti e dall’impresa che li esegue, e possono discostarsi anche in misura sensibile da questa forchetta. Restano fuori dalla stima le voci elencate in "Che cosa resta fuori". Per una cifra su cui decidere servono il sopralluogo e il computo di un tecnico. Le detrazioni indicate seguono le regole in vigore per l’anno di pagamento scelto e richiedono i requisiti e la capienza fiscale previsti dalla legge: per il tuo caso concreto, confrontati con il tuo commercialista.';
   var RIGA_ED = 'Prezzi: Prezzario regionale del Veneto, aggiornamento ' + D.EDIZIONE.edizione + ', ' + DGR_BREVE;
 
   function render() {
@@ -190,9 +192,15 @@
     h.push('<div class="chiusura"><p class="limiti">' + esc(LIMITI) + '</p>');
     h.push('<p class="sheet-note">' + esc(D.NOTA_PREZZI) + ' I prezzi sono pensati per gli appalti pubblici: in un cantiere privato possono risultare più alti o più bassi.</p>');
     h.push('<div class="actions no-print"><button type="button" class="btn btn-secondary" id="btn-print">Stampa o salva il riepilogo</button>' +
-      '<a class="btn btn-link" href="' + CONTATTI + '" target="_top" rel="noopener">Chiedi una valutazione riservata o un sopralluogo con un tecnico partner</a></div>');
+      '<a class="btn btn-link" href="' + CAL + '" target="_top" rel="noopener">Chiedi una valutazione riservata</a>' +
+      '<a class="btn btn-link" href="' + WA + '" target="_top" rel="noopener">Scrivici su WhatsApp</a></div>');
     h.push('<div class="contatti">Giuliato&amp;Battistin agenzia immobiliare · Corso SS. Felice e Fortunato 29, 36100 Vicenza · mgiuliato@giuliatobattistin.it · www.giuliatobattistin.it</div></div>');
     el.innerHTML = h.join('');
+    // Motion kit: la cifra del totale scorre dal valore precedente; testo finale identico al formatter eur.
+    var fmt = function (x) { return grp(String(Math.round(x))) + '\u00a0€'; };
+    var celle = el.querySelectorAll('.totale .big .nw');
+    for (var i = 0; i < celle.length; i++) GBMotion.animateNumber(celle[i], r.totale[i], { from: totPrec[i], format: fmt });
+    totPrec = [r.totale[0], r.totale[1]];
     $('btn-print').addEventListener('click', function () { window.print(); });
     var a = $('apri-detr'); if (a) a.addEventListener('click', function (e) { e.preventDefault(); $('detr').open = true; $('detr').querySelector('summary').focus(); render(); });
   }

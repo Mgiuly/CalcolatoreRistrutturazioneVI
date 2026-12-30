@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+:root { --ease-premium: cubic-bezier(0.22, 1, 0.36, 1); --ease-soft: cubic-bezier(0.33, 1, 0.68, 1); }
 :root{
   --bg:#2C3E50;--deep:#0D1F31;--line:rgba(255,255,255,.16);--line-strong:rgba(255,255,255,.34);
   --text:rgba(255,255,255,.88);--muted:rgba(255,255,255,.72);--white:#fff;
@@ -68,7 +69,7 @@ details.box summary{cursor:pointer;font-weight:600;font-size:14px;min-height:44p
 .tri .src{padding:var(--space-1) 0;border-top:1px solid var(--line)}
 .tri .src b{color:var(--white)}
 .form-error{grid-column:1/-1;margin:0;text-align:center;color:var(--red-text);font-weight:600;font-size:14px}
-.btn{font-family:var(--font-display);color:#fff;display:inline-flex;justify-content:center;align-items:center;padding:16px 32px;min-height:48px;border:1px solid transparent;border-radius:var(--radius-pill);font-size:15px;font-weight:600;letter-spacing:.04em;cursor:pointer;transition:background-color .2s var(--ease-out),transform .2s var(--ease-out)}
+.btn{font-family:var(--font-display);color:#fff;display:inline-flex;justify-content:center;align-items:center;padding:16px 32px;min-height:48px;border:1px solid transparent;border-radius:var(--radius-pill);font-size:15px;font-weight:600;letter-spacing:.04em;cursor:pointer;transition:background-color .2s var(--ease-premium),transform .2s var(--ease-premium)}
 .btn:hover{transform:translateY(-1px)}.btn:active{transform:none}
 .btn-primary{background:var(--teal)}.btn-primary:hover{background:var(--teal-hover)}
 #btn-calc{grid-column:1/-1;justify-self:center;width:min(100%,380px);text-transform:uppercase}
@@ -137,7 +138,7 @@ td small{display:block;color:var(--sheet-muted);font-weight:400}
 /* S4 — controlli animazioni (review-animations) e accessibilità (web-design-guidelines) */
 html{touch-action:manipulation}
 .results.reveal{animation-duration:.3s}
-.btn{transition:background-color .2s ease,transform .16s var(--ease-out)}
+.btn{transition:background-color .2s var(--ease-premium),transform .16s var(--ease-premium)}
 .btn:hover{transform:none}
 @media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-1px)}}
 .btn:active{transform:scale(.97)}
@@ -153,7 +154,7 @@ legend .n{display:inline-flex;align-items:center;justify-content:center;width:28
 .field-error{display:block;margin-top:6px;font-size:13px;font-weight:600;color:var(--red-text)}
 .lavori{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--space-1)}
 @media (max-width:420px){.lavori{grid-template-columns:1fr}}
-.lav{display:grid;grid-template-columns:auto 24px 1fr;align-items:start;gap:12px;padding:var(--space-2);border:1px solid var(--line);border-radius:var(--radius-field);cursor:pointer;min-width:0;transition:border-color .2s ease,background-color .2s ease}
+.lav{display:grid;grid-template-columns:auto 24px 1fr;align-items:start;gap:12px;padding:var(--space-2);border:1px solid var(--line);border-radius:var(--radius-field);cursor:pointer;min-width:0;transition:border-color .2s var(--ease-premium),background-color .2s var(--ease-premium)}
 .lav:hover{border-color:var(--line-strong)}
 .lav:has(input:checked){border-color:var(--mint);background:rgba(50,210,150,.08)}
 .lav:has(input:focus-visible){outline:2px solid var(--mint);outline-offset:2px}
@@ -1039,9 +1040,8 @@ const FISCALE = {
   aliquote: {
     2026: { principale: 0.50, altro: 0.36, validita: 'spese sostenute nel 2026', stato: 'in vigore',
       fonte: 'art. 16 c. 1 D.L. 63/2013, testo modificato da L. 30/12/2025 n. 199, art. 1 c. 22 (GU n. 301 del 30/12/2025, S.O. n. 42)' },
-    2027: { principale: 0.36, altro: 0.30, validita: 'spese sostenute nel 2027', stato: 'legge vigente al 2026-12-27',
-      fonte: 'disciplina vigente al 2026-12-27; proroga 50%/36% nel ddl di bilancio 2027 (A.C. 3174-bis-A), approvato dalla Camera il 22/12/2026, non ancora legge',
-      nota: 'Salvo proroga in approvazione.' },
+    2027: { principale: 0.50, altro: 0.36, validita: 'spese sostenute nel 2027', stato: 'in vigore',
+      fonte: 'legge di bilancio 2027, art. 1 c. 19 (A.C. 3174-bis-A, A.S. 2132): proroga per il 2027 di 50% abitazione principale e 36% altri casi, tetto 96.000 €' },
   },
 };
 // <FISCALE:fine>
@@ -1161,7 +1161,9 @@ function calcola(input, D) {
   var pct = function (x) { return String(Math.round(x * 1000) / 10).replace('.', ',') + '%'; };
   var forchetta = function (v) { return Math.round(v[0]) === Math.round(v[1]) ? eur(v[0]) : eur(v[0]) + ' – ' + eur(v[1]); };
   var leggi = function (el) { var s = String(el.value).trim().replace(',', '.'); if (s === '') return null; var v = Number(s); return isFinite(v) ? v : NaN; };
-  var CONTATTI = 'https://giuliatobattistin.it/it/contatti';
+  var CAL = 'https://cal.com/marco-giuliato-rhqsn0/valutazione-riservata';
+  var WA = 'https://wa.me/390444525447?text=Buongiorno%2C%20ho%20usato%20lo%20strumento%20%C2%ABQuanto%20costa%20ristrutturare%3F%C2%BB%20sul%20vostro%20sito%20e%20vorrei%20parlarne.';
+  var totPrec = [0, 0];
   var DGR_BREVE = 'DGR 486/2026';
 
   // Icone SVG inline: stesso tratto (1,75) e stessa dimensione (24×24).
@@ -1284,7 +1286,7 @@ function calcola(input, D) {
   }
 
   var LIMITI = 'Questa è una stima di massima, calcolata sui prezzi del Prezzario regionale del Veneto, aggiornamento ' + D.EDIZIONE.edizione + ', ' + DGR_BREVE +
-    ': non è un preventivo. I prezzi reali dei lavori dipendono dallo stato effettivo dell’immobile, dai materiali scelti e dall’impresa che li esegue, e possono discostarsi anche in misura sensibile da questa forchetta. Restano fuori dalla stima le voci elencate in "Che cosa resta fuori". Per una cifra su cui decidere serve il sopralluogo e il computo di un tecnico. Le detrazioni indicate seguono le regole in vigore per l’anno di pagamento scelto e richiedono i requisiti e la capienza fiscale previsti dalla legge: per il tuo caso concreto, confrontati con il tuo commercialista.';
+    ': non è un preventivo. I prezzi reali dei lavori dipendono dallo stato effettivo dell’immobile, dai materiali scelti e dall’impresa che li esegue, e possono discostarsi anche in misura sensibile da questa forchetta. Restano fuori dalla stima le voci elencate in "Che cosa resta fuori". Per una cifra su cui decidere servono il sopralluogo e il computo di un tecnico. Le detrazioni indicate seguono le regole in vigore per l’anno di pagamento scelto e richiedono i requisiti e la capienza fiscale previsti dalla legge: per il tuo caso concreto, confrontati con il tuo commercialista.';
   var RIGA_ED = 'Prezzi: Prezzario regionale del Veneto, aggiornamento ' + D.EDIZIONE.edizione + ', ' + DGR_BREVE;
 
   function render() {
@@ -1339,9 +1341,15 @@ function calcola(input, D) {
     h.push('<div class="chiusura"><p class="limiti">' + esc(LIMITI) + '</p>');
     h.push('<p class="sheet-note">' + esc(D.NOTA_PREZZI) + ' I prezzi sono pensati per gli appalti pubblici: in un cantiere privato possono risultare più alti o più bassi.</p>');
     h.push('<div class="actions no-print"><button type="button" class="btn btn-secondary" id="btn-print">Stampa o salva il riepilogo</button>' +
-      '<a class="btn btn-link" href="' + CONTATTI + '" target="_top" rel="noopener">Chiedi una valutazione riservata o un sopralluogo con un tecnico partner</a></div>');
+      '<a class="btn btn-link" href="' + CAL + '" target="_top" rel="noopener">Chiedi una valutazione riservata</a>' +
+      '<a class="btn btn-link" href="' + WA + '" target="_top" rel="noopener">Scrivici su WhatsApp</a></div>');
     h.push('<div class="contatti">Giuliato&amp;Battistin agenzia immobiliare · Corso SS. Felice e Fortunato 29, 36100 Vicenza · mgiuliato@giuliatobattistin.it · www.giuliatobattistin.it</div></div>');
     el.innerHTML = h.join('');
+    // Motion kit: la cifra del totale scorre dal valore precedente; testo finale identico al formatter eur.
+    var fmt = function (x) { return grp(String(Math.round(x))) + '\u00a0€'; };
+    var celle = el.querySelectorAll('.totale .big .nw');
+    for (var i = 0; i < celle.length; i++) GBMotion.animateNumber(celle[i], r.totale[i], { from: totPrec[i], format: fmt });
+    totPrec = [r.totale[0], r.totale[1]];
     $('btn-print').addEventListener('click', function () { window.print(); });
     var a = $('apri-detr'); if (a) a.addEventListener('click', function (e) { e.preventDefault(); $('detr').open = true; $('detr').querySelector('summary').focus(); render(); });
   }
@@ -1368,6 +1376,107 @@ function calcola(input, D) {
   })();
 })();
 
+</script>
+<script>
+/* Giuliato e Battistin — Motion Kit (vanilla JS, nessun framework, nessuna richiesta esterna)
+   Due funzioni:
+   1) Curve di easing cubic-bezier calcolate in JS (stessa matematica della libreria bezier-easing).
+   2) Animazione dei totali: il numero scorre dal valore precedente al nuovo con easing premium.
+   Rispetta prefers-reduced-motion: in quel caso il valore viene impostato subito, senza animazione.
+*/
+(function () {
+  'use strict';
+
+  // --- Cubic bezier solver (Newton-Raphson con ripiego in bisezione) ---
+  function cubicBezier(x1, y1, x2, y2) {
+    var NEWTON_ITERATIONS = 4, NEWTON_MIN_SLOPE = 0.001,
+        SUBDIVISION_PRECISION = 0.0000001, SUBDIVISION_MAX_ITERATIONS = 10,
+        K_SPLINE_TABLE_SIZE = 11, K_SAMPLE_STEP_SIZE = 1.0 / (K_SPLINE_TABLE_SIZE - 1.0);
+    var sampleValues = new Float32Array(K_SPLINE_TABLE_SIZE);
+    function A(a1, a2) { return 1.0 - 3.0 * a2 + 3.0 * a1; }
+    function B(a1, a2) { return 3.0 * a2 - 6.0 * a1; }
+    function C(a1) { return 3.0 * a1; }
+    function calcBezier(t, a1, a2) { return ((A(a1, a2) * t + B(a1, a2)) * t + C(a1)) * t; }
+    function getSlope(t, a1, a2) { return 3.0 * A(a1, a2) * t * t + 2.0 * B(a1, a2) * t + C(a1); }
+    for (var i = 0; i < K_SPLINE_TABLE_SIZE; ++i) sampleValues[i] = calcBezier(i * K_SAMPLE_STEP_SIZE, x1, x2);
+    function getTForX(x) {
+      var intervalStart = 0.0, currentSample = 1;
+      while (currentSample !== K_SPLINE_TABLE_SIZE - 1 && sampleValues[currentSample] <= x) {
+        intervalStart += K_SAMPLE_STEP_SIZE; ++currentSample;
+      }
+      --currentSample;
+      var dist = (x - sampleValues[currentSample]) / (sampleValues[currentSample + 1] - sampleValues[currentSample]);
+      var guessForT = intervalStart + dist * K_SAMPLE_STEP_SIZE;
+      var initialSlope = getSlope(guessForT, x1, x2);
+      if (initialSlope >= NEWTON_MIN_SLOPE) {
+        for (var n = 0; n < NEWTON_ITERATIONS; ++n) {
+          var slope = getSlope(guessForT, x1, x2);
+          if (slope === 0.0) return guessForT;
+          guessForT -= (calcBezier(guessForT, x1, x2) - x) / slope;
+        }
+        return guessForT;
+      }
+      if (initialSlope === 0.0) return guessForT;
+      var a = intervalStart, b = intervalStart + K_SAMPLE_STEP_SIZE, t = guessForT, m = 0;
+      while (Math.abs(calcBezier(t, x1, x2) - x) > SUBDIVISION_PRECISION && ++m < SUBDIVISION_MAX_ITERATIONS) {
+        if (x > calcBezier(t, x1, x2)) a = t; else b = t;
+        t = (b - a) * 0.5 + a;
+      }
+      return t;
+    }
+    return function (x) {
+      if (x1 === y1 && x2 === y2) return x;
+      if (x === 0) return 0;
+      if (x === 1) return 1;
+      return calcBezier(getTForX(x), y1, y2);
+    };
+  }
+
+  // Curve del design system: uscita lunga e morbida, arrivo senza rimbalzi.
+  var EASE_PREMIUM = cubicBezier(0.22, 1, 0.36, 1);
+  var EASE_SOFT = cubicBezier(0.33, 1, 0.68, 1);
+
+  function reducedMotion() {
+    return typeof window !== 'undefined' && window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  /* animateNumber(el, to, options)
+     - el: elemento il cui testo mostra la cifra.
+     - to: valore numerico finale.
+     - options.format: funzione (numero) -> stringa; usare SEMPRE il formatter già presente nella pagina.
+     - options.duration: millisecondi (predefinito 650).
+     - options.from: valore di partenza; se assente, usa l'ultimo valore animato sull'elemento o 0.
+     Ogni nuova chiamata sullo stesso elemento annulla l'animazione precedente e riparte dal valore corrente. */
+  function animateNumber(el, to, options) {
+    if (!el) return;
+    options = options || {};
+    var format = options.format || function (v) { return String(Math.round(v)); };
+    var duration = options.duration || 650;
+    var from = (typeof options.from === 'number') ? options.from
+      : (typeof el._gbValue === 'number' ? el._gbValue : 0);
+    if (el._gbRaf) cancelAnimationFrame(el._gbRaf);
+    el._gbValue = to;
+    if (reducedMotion() || duration <= 0 || from === to) {
+      el.textContent = format(to);
+      return;
+    }
+    var start = null;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var v = from + (to - from) * EASE_PREMIUM(p);
+      el.textContent = format(v);
+      if (p < 1) { el._gbRaf = requestAnimationFrame(step); }
+      else { el.textContent = format(to); el._gbRaf = null; }
+    }
+    el._gbRaf = requestAnimationFrame(step);
+  }
+
+  var api = { cubicBezier: cubicBezier, EASE_PREMIUM: EASE_PREMIUM, EASE_SOFT: EASE_SOFT, animateNumber: animateNumber };
+  if (typeof window !== 'undefined') window.GBMotion = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})();
 </script>
 </body>
 </html>

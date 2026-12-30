@@ -70,9 +70,9 @@ test('input non validi: nessun numero', () => {
 
 test('detrazione: aliquote per anno e casa, tetto per lato, mai sommata al lordo', () => {
   const r = calcola({ m2: 80, lavori: ['bagno'], detrazione: { anno: 2027, principale: false } }, D);
-  assert.equal(r.detrazione.aliquota, 0.30); assert.equal(r.detrazione.nota, 'Salvo proroga in approvazione.');
+  assert.equal(r.detrazione.aliquota, 0.36); assert.equal(r.detrazione.nota, null);
   assert.deepEqual(r.totale, [5028.02, 7018.20]);
-  assert.equal(calcola({ m2: 80, lavori: ['bagno'], detrazione: { anno: 2027, principale: true } }, D).detrazione.aliquota, 0.36);
+  assert.equal(calcola({ m2: 80, lavori: ['bagno'], detrazione: { anno: 2027, principale: true } }, D).detrazione.aliquota, 0.5);
   assert.throws(() => calcola({ m2: 80, lavori: ['bagno'], detrazione: { anno: 2028, principale: true } }, D));
 });
 

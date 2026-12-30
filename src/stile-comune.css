@@ -55,7 +55,7 @@ details.box summary{cursor:pointer;font-weight:600;font-size:14px;min-height:44p
 .tri .src{padding:var(--space-1) 0;border-top:1px solid var(--line)}
 .tri .src b{color:var(--white)}
 .form-error{grid-column:1/-1;margin:0;text-align:center;color:var(--red-text);font-weight:600;font-size:14px}
-.btn{font-family:var(--font-display);color:#fff;display:inline-flex;justify-content:center;align-items:center;padding:16px 32px;min-height:48px;border:1px solid transparent;border-radius:var(--radius-pill);font-size:15px;font-weight:600;letter-spacing:.04em;cursor:pointer;transition:background-color .2s var(--ease-out),transform .2s var(--ease-out)}
+.btn{font-family:var(--font-display);color:#fff;display:inline-flex;justify-content:center;align-items:center;padding:16px 32px;min-height:48px;border:1px solid transparent;border-radius:var(--radius-pill);font-size:15px;font-weight:600;letter-spacing:.04em;cursor:pointer;transition:background-color .2s var(--ease-premium),transform .2s var(--ease-premium)}
 .btn:hover{transform:translateY(-1px)}.btn:active{transform:none}
 .btn-primary{background:var(--teal)}.btn-primary:hover{background:var(--teal-hover)}
 #btn-calc{grid-column:1/-1;justify-self:center;width:min(100%,380px);text-transform:uppercase}

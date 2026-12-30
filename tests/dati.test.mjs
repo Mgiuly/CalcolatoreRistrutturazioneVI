@@ -26,5 +26,5 @@ test('ogni codice usato nelle composizioni esiste in VOCI', () => {
 test('blocco fiscale separato dai prezzi', () => {
   assert.equal(D.FISCALE.tetto, 96000); assert.equal(D.FISCALE.rate, 10);
   assert.deepEqual([D.FISCALE.aliquote[2026].principale, D.FISCALE.aliquote[2026].altro], [0.5, 0.36]);
-  assert.deepEqual([D.FISCALE.aliquote[2027].principale, D.FISCALE.aliquote[2027].altro], [0.36, 0.30]);
+  assert.deepEqual([D.FISCALE.aliquote[2027].principale, D.FISCALE.aliquote[2027].altro], [0.5, 0.36]);
 });

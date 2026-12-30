@@ -32,7 +32,7 @@
 /* S4 — controlli animazioni (review-animations) e accessibilità (web-design-guidelines) */
 html{touch-action:manipulation}
 .results.reveal{animation-duration:.3s}
-.btn{transition:background-color .2s ease,transform .16s var(--ease-out)}
+.btn{transition:background-color .2s var(--ease-premium),transform .16s var(--ease-premium)}
 .btn:hover{transform:none}
 @media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-1px)}}
 .btn:active{transform:scale(.97)}
@@ -48,7 +48,7 @@ legend .n{display:inline-flex;align-items:center;justify-content:center;width:28
 .field-error{display:block;margin-top:6px;font-size:13px;font-weight:600;color:var(--red-text)}
 .lavori{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--space-1)}
 @media (max-width:420px){.lavori{grid-template-columns:1fr}}
-.lav{display:grid;grid-template-columns:auto 24px 1fr;align-items:start;gap:12px;padding:var(--space-2);border:1px solid var(--line);border-radius:var(--radius-field);cursor:pointer;min-width:0;transition:border-color .2s ease,background-color .2s ease}
+.lav{display:grid;grid-template-columns:auto 24px 1fr;align-items:start;gap:12px;padding:var(--space-2);border:1px solid var(--line);border-radius:var(--radius-field);cursor:pointer;min-width:0;transition:border-color .2s var(--ease-premium),background-color .2s var(--ease-premium)}
 .lav:hover{border-color:var(--line-strong)}
 .lav:has(input:checked){border-color:var(--mint);background:rgba(50,210,150,.08)}
 .lav:has(input:focus-visible){outline:2px solid var(--mint);outline-offset:2px}
