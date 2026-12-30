@@ -1162,6 +1162,7 @@ function calcola(input, D) {
   var forchetta = function (v) { return Math.round(v[0]) === Math.round(v[1]) ? eur(v[0]) : eur(v[0]) + ' – ' + eur(v[1]); };
   var leggi = function (el) { var s = String(el.value).trim().replace(',', '.'); if (s === '') return null; var v = Number(s); return isFinite(v) ? v : NaN; };
   var CAL = 'https://cal.com/marco-giuliato-rhqsn0/valutazione-riservata';
+  var cifre = {};
   var WA = 'https://wa.me/390444525447?text=Buongiorno%2C%20ho%20usato%20lo%20strumento%20%C2%ABQuanto%20costa%20ristrutturare%3F%C2%BB%20sul%20vostro%20sito%20e%20vorrei%20parlarne.';
   var DGR_BREVE = 'DGR 486/2026';
 
@@ -1343,16 +1344,16 @@ function calcola(input, D) {
       '<a class="btn btn-link" href="' + CAL + '" target="_top" rel="noopener">Chiedi una valutazione riservata</a>' +
       '<a class="btn btn-link" href="' + WA + '" target="_top" rel="noopener">Scrivici su WhatsApp</a></div>');
     h.push('<div class="contatti">Giuliato&amp;Battistin agenzia immobiliare · Corso SS. Felice e Fortunato 29, 36100 Vicenza · mgiuliato@giuliatobattistin.it · www.giuliatobattistin.it</div></div>');
-    // Cifre visibili prima del ridisegno: l'animazione riparte da lì, anche se interrotta a metà.
-    var leggiNw = function (box) { return box ? [].map.call(box.querySelectorAll('.nw'), function (n) { return Number(n.textContent.replace(/\D/g, '')); }) : null; };
-    var vis = { totale: leggiNw(el.querySelector('.totale .big')) };
-    var vv = el.querySelectorAll('.detr .card .v'); vis.detrazione = leggiNw(vv[0]); vis.netto = leggiNw(vv[1]); vis.rata = leggiNw(vv[2]);
     el.innerHTML = h.join('');
     // Motion kit: la cifra del totale scorre dal valore precedente; testo finale identico al formatter eur.
     var fmt = function (x) { return grp(String(Math.round(x))) + '\u00a0€'; };
+    // Valore mostrato in ogni istante (anche a metà scorrimento): un nuovo ridisegno riparte da lì.
+    var segna = function (k, i) { return function (x) { cifre[k][i] = x; return fmt(x); }; };
     var anima = function (chiave, box, v) {
-      if (!box) return; var celle = box.querySelectorAll('.nw'); var p = vis[chiave] && vis[chiave].length ? vis[chiave] : [0, 0]; if (p.length === 1) p = [p[0], p[0]];
-      for (var i = 0; i < celle.length; i++) GBMotion.animateNumber(celle[i], v[i], { from: p[i], format: fmt, duration: 1600 });
+      if (!box) return; var celle = box.querySelectorAll('.nw'); var p = cifre[chiave] || [0, 0]; cifre[chiave] = p.slice();
+      if (celle.length === 1) { v = [v[0], v[0]]; }
+      for (var i = 0; i < celle.length; i++) { celle[i].textContent = fmt(p[i]); } // nessun lampo della cifra finale prima del primo fotogramma
+      for (var i = 0; i < celle.length; i++) GBMotion.animateNumber(celle[i], v[i], { from: p[i], format: segna(chiave, i), duration: 1600 });
     };
     anima('totale', el.querySelector('.totale .big'), r.totale);
     if (r.detrazione) {
