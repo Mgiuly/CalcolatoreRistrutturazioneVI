@@ -1348,7 +1348,7 @@ function calcola(input, D) {
     // Motion kit: la cifra del totale scorre dal valore precedente; testo finale identico al formatter eur.
     var fmt = function (x) { return grp(String(Math.round(x))) + '\u00a0€'; };
     var celle = el.querySelectorAll('.totale .big .nw');
-    for (var i = 0; i < celle.length; i++) GBMotion.animateNumber(celle[i], r.totale[i], { from: totPrec[i], format: fmt });
+    for (var i = 0; i < celle.length; i++) GBMotion.animateNumber(celle[i], r.totale[i], { from: totPrec[i], format: fmt, duration: 1600 });
     totPrec = [r.totale[0], r.totale[1]];
     $('btn-print').addEventListener('click', function () { window.print(); });
     var a = $('apri-detr'); if (a) a.addEventListener('click', function (e) { e.preventDefault(); $('detr').open = true; $('detr').querySelector('summary').focus(); render(); });
